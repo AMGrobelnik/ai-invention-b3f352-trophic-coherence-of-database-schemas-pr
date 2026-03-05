@@ -1,0 +1,13 @@
+{
+  "id": "exp_id1_it2__opus",
+  "type": "code",
+  "title": "GNN Learnability vs Trophic Coherence: HeteroSAGE, TMP, and Baselines on Synthetic Relational Databases",
+  "summary": "This demo notebook converts the GNN learnability research artifact into an interactive Jupyter notebook. It demonstrates training 4 model types (SingleTableMLP, MultiTableMLP, HeteroSAGE, TMP) on synthetic relational databases with varying trophic incoherence (q). The notebook includes minimal configuration parameters (1 example, 3 epochs, 1 seed) for quick prototyping, with original full parameters preserved in comments. It implements the core methodology: loading synthetic databases, building heterogeneous graphs, training models, and computing AUROC scores. Colab-compatible with GitHub URL fallback for data loading and proper dependency management following aii_colab patterns. All code follows the original artifact structure with minimal changes, organized into logical sections with markdown explanations.",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260304_021914/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260305_025110/4_gen_paper_repo/exp_id1_it2__opus",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260305_025110/4_gen_paper_repo/exp_id1_it2__opus/method_code_demo.ipynb"
+}

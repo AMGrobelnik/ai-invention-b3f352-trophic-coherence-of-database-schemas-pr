@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "description": "Synthetic multi-table relational databases with controlled trophic coherence. 18 database instances (6 trophic incoherence levels × 3 seeds) with 8 tables and 11 FK edges each. Includes planted cross-...",
+    "source": "synthetic",
+    "generator": "generate_dataset.py",
+    "num_q_levels": 6,
+    "seeds_per_q": 3,
+    "total_instances": 18,
+    "q_range": [
+      0.0,
+      10.0995
+    ],
+    "calibration_info": {
+      "n_calibration_graphs": 50000,
+      "achievable_q_range": [
+        0.3371,
+        18.9689
+      ],
+      "q_median": 2.1213
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "synthetic_relational_trophic_coherence",
+      "examples": [
+        {
+          "input": "{\"schema\": {\"num_tables\": 8, \"num_edges\": 11, \"tables\": {\"table_0\": {\"num_rows\": 3642, \"columns\": [\"id\", \"feat_0\", \"feat_1\", \"feat_2\", \"feat_3\", \"feat_4\", \"feat_5\", \"feat_6\", \"fk_4\", \"fk_3\", \"fk_2\"]},...",
+          "output": "{\"computed_q\": 0.0, \"target_q\": 0.0, \"q_error\": 0.0, \"single_table_accuracy\": 0.5591, \"cross_table_accuracy\": 0.8, \"accuracy_gap\": 0.2409}",
+          "metadata_fold": "q_0.00_seed_1",
+          "metadata_target_q": 0.0,
+          "metadata_seed": 1,
+          "metadata_q_bucket": 0,
+          "metadata_task_type": "relational_database_classification",
+          "metadata_row_index": 0,
+          "metadata_num_tables": 8,
+          "metadata_num_edges": 11,
+          "metadata_computed_q": 0.0
+        },
+        {
+          "input": "{\"schema\": {\"num_tables\": 8, \"num_edges\": 11, \"tables\": {\"table_0\": {\"num_rows\": 3752, \"columns\": [\"id\", \"feat_0\", \"feat_1\", \"feat_2\", \"feat_3\", \"feat_4\", \"feat_5\", \"feat_6\", \"fk_2\", \"fk_4\", \"fk_3\"]},...",
+          "output": "{\"computed_q\": 0.0, \"target_q\": 0.0, \"q_error\": 0.0, \"single_table_accuracy\": 0.5579, \"cross_table_accuracy\": 0.8221, \"accuracy_gap\": 0.2642}",
+          "metadata_fold": "q_0.00_seed_2",
+          "metadata_target_q": 0.0,
+          "metadata_seed": 2,
+          "metadata_q_bucket": 0,
+          "metadata_task_type": "relational_database_classification",
+          "metadata_row_index": 1,
+          "metadata_num_tables": 8,
+          "metadata_num_edges": 11,
+          "metadata_computed_q": 0.0
+        },
+        {
+          "input": "{\"schema\": {\"num_tables\": 8, \"num_edges\": 11, \"tables\": {\"table_0\": {\"num_rows\": 3744, \"columns\": [\"id\", \"feat_0\", \"feat_1\", \"feat_2\", \"feat_3\", \"feat_4\", \"feat_5\", \"feat_6\", \"fk_4\", \"fk_3\"]}, \"table_...",
+          "output": "{\"computed_q\": 0.0, \"target_q\": 0.0, \"q_error\": 0.0, \"single_table_accuracy\": 0.5625, \"cross_table_accuracy\": 0.7956, \"accuracy_gap\": 0.233}",
+          "metadata_fold": "q_0.00_seed_3",
+          "metadata_target_q": 0.0,
+          "metadata_seed": 3,
+          "metadata_q_bucket": 0,
+          "metadata_task_type": "relational_database_classification",
+          "metadata_row_index": 2,
+          "metadata_num_tables": 8,
+          "metadata_num_edges": 11,
+          "metadata_computed_q": 0.0
+        }
+      ]
+    }
+  ]
+}

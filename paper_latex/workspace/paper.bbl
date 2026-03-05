@@ -1,0 +1,110 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alon and Yahav(2021)]{Alon2021}
+Uri Alon and Eran Yahav.
+\newblock On the bottleneck of graph neural networks and its practical
+  implications.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2021.
+
+\bibitem[Chen et~al.(2025)]{Chen2025}
+Jiuyang Chen et~al.
+\newblock Relgnn: Composite message passing for relational deep learning.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+
+\bibitem[Di~Giovanni et~al.(2023{\natexlab{a}})Di~Giovanni, Brandsch,
+  et~al.]{DiGiovanni2023a}
+Francesco Di~Giovanni, Giulia Brandsch, et~al.
+\newblock On over-squashing in message passing neural networks: The impact of
+  width, depth, and topology.
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  2023{\natexlab{a}}.
+
+\bibitem[Di~Giovanni et~al.(2023{\natexlab{b}})]{DiGiovanni2023b}
+Francesco Di~Giovanni et~al.
+\newblock How does over-squashing affect the power of gnns?
+\newblock \emph{Transactions on Machine Learning Research}, 2023{\natexlab{b}}.
+
+\bibitem[Fey et~al.(2023)]{Fey2023}
+Matthias Fey et~al.
+\newblock Relational deep learning: Graph representation learning on relational
+  databases.
+\newblock \emph{arXiv preprint}, 2023.
+
+\bibitem[Gu(2026)]{Gu2026}
+others Gu.
+\newblock Relbench v2: A large-scale benchmark and repository for relational
+  data.
+\newblock \emph{arXiv preprint}, 2026.
+
+\bibitem[Hagberg et~al.(2008)Hagberg, Schult, and Swart]{Hagberg2008}
+Aric~A. Hagberg, Daniel~A. Schult, and Pieter~J. Swart.
+\newblock Exploring network structure, dynamics, and function using networkx.
+\newblock In \emph{Proceedings of the 7th Python in Science Conference}, 2008.
+
+\bibitem[Hamilton et~al.(2017)Hamilton, Ying, and Leskovec]{Hamilton2017}
+William~L. Hamilton, Rex Ying, and Jure Leskovec.
+\newblock Inductive representation learning on large graphs.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+
+\bibitem[Hu et~al.(2020)Hu, Dong, Wang, and Sun]{Hu2020}
+Ziniu Hu, Yuxiao Dong, Kuansan Wang, and Yizhou Sun.
+\newblock Heterogeneous graph transformer.
+\newblock In \emph{The World Wide Web Conference (WWW)}, 2020.
+
+\bibitem[Johnson and Jones(2017)]{JohnsonJones2017}
+Samuel Johnson and Nathaniel Jones.
+\newblock Looplessness in networks is linked to trophic coherence.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 113\penalty0
+  (21):\penalty0 5618--5623, 2017.
+
+\bibitem[Johnson et~al.(2014)]{Johnson2014}
+Samuel Johnson et~al.
+\newblock Trophic coherence determines food-web stability.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 111\penalty0
+  (50):\penalty0 17923--17928, 2014.
+
+\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu]{Ke2017}
+Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
+  Ye, and Tie-Yan Liu.
+\newblock Lightgbm: A highly efficient gradient boosting decision tree.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+
+\bibitem[Robinson et~al.(2024)]{Robinson2024}
+Maximilian Robinson et~al.
+\newblock Relbench: A benchmark for deep learning on relational databases.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+
+\bibitem[Schlichtkrull et~al.(2018)Schlichtkrull, Kipf, Bloem, van~den Berg,
+  Titov, and Welling]{Schlichtkrull2018}
+Michael Schlichtkrull, Thomas~K. Kipf, Peter Bloem, Rianne van~den Berg, Ivan
+  Titov, and Max Welling.
+\newblock Modeling relational data with graph convolutional networks.
+\newblock In \emph{Extended Semantic Web Conference (ESWC)}, 2018.
+
+\bibitem[Topping et~al.(2022)]{Topping2022}
+Jake Topping et~al.
+\newblock Understanding over-squashing and bottlenecks on graphs via curvature.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Wang et~al.(2019)Wang, He, Cao, Liu, et~al.]{Wang2019}
+Xiao Wang, Houye He, Yushun Cao, Miao Liu, et~al.
+\newblock Heterogeneous graph attention network.
+\newblock In \emph{The World Wide Web Conference (WWW)}, 2019.
+
+\bibitem[Zhang et~al.(2021)Zhang, Cui, et~al.]{Zhang2021}
+Zhaojin Zhang, Buyu Cui, et~al.
+\newblock Magnet: A neural network for directed graphs.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2021.
+
+\end{thebibliography}

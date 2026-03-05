@@ -1,0 +1,13 @@
+{
+  "id": "data_id3_it2__opus",
+  "type": "code",
+  "title": "30 Synthetic Relational Databases with Controlled Trophic Incoherence (q \u2208 [0, 0.5])",
+  "summary": "Jupyter notebook demonstrating analysis of 10 synthetic relational databases with controlled trophic incoherence parameter q \u2208 [0, 0.5]. Loads 20,648 labeled examples from mini_demo_data.json, extracts metadata (q-levels, oracle accuracies), computes summary statistics, and visualizes how cross-table features improve prediction accuracy vs. single-table baseline. Notebook scales to use all available mini data with runtime of 21.9s, well within 270s budget. Uses GitHub URL fallback pattern for Colab compatibility.",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260304_021914/3_invention_loop/iter_2/gen_art/data_id3_it2__opus",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260305_025110/4_gen_paper_repo/data_id3_it2__opus",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260305_025110/4_gen_paper_repo/data_id3_it2__opus/data_code_demo.ipynb"
+}

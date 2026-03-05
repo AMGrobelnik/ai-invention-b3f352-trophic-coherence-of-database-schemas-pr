@@ -1,0 +1,441 @@
+{
+  "metadata": {
+    "description": "GNN Learnability vs Schema Metrics: 2-Hop Signal + Spectral Gap Causal Test",
+    "method_name": "GNN_Schema_Metric_Analysis",
+    "num_databases": 20,
+    "num_q_controlled": 10,
+    "num_spectral_controlled": 10,
+    "models": [
+      "SingleTableMLP",
+      "MultiTableMLP",
+      "HeteroSAGE"
+    ],
+    "num_seeds": 3,
+    "total_training_runs": 60,
+    "schema_metrics_computed": [
+      "q",
+      "spectral_gap",
+      "spectral_radius"
+    ],
+    "correlations": {
+      "q_vs_gnn_auroc": {
+        "pearson_r": 0.14450653470274244,
+        "pearson_p": 0.6904106725905919,
+        "spearman_r": 0.03669879217087869,
+        "spearman_p": 0.9198294241222617
+      },
+      "spectral_gap_vs_gnn_auroc": {
+        "pearson_r": 0.23755130629453447,
+        "pearson_p": 0.5087008065118217,
+        "spearman_r": 0.18787878787878787,
+        "spearman_p": 0.603217610029209
+      }
+    },
+    "regression_analysis": {
+      "full_r2": 0.23362922020859578,
+      "coefficients": {
+        "q": -0.0004297168713185991,
+        "spectral_gap": 0.0050644733963561795,
+        "spectral_radius": 0.0,
+        "num_simple_cycles": 0.0,
+        "num_articulation_points": -0.002016224396950665,
+        "num_bridges": -0.0057623953534567535,
+        "max_in_degree": -0.0014464991877379953,
+        "hub_ratio": 0.0073104839220021,
+        "diameter": -0.0005592866712293457,
+        "avg_path_multiplicity": -0.003800002889120476,
+        "F0": 0.0013562088133748879,
+        "avg_clustering": 0.0010439513617031145,
+        "edge_density": 0.0
+      },
+      "subset_r2": {
+        "q_only": {
+          "r2": 0.003276299002861749
+        },
+        "spectral_gap_only": {
+          "r2": 0.02686282927117689
+        },
+        "q+spectral": {
+          "r2": 0.031866684987070015
+        },
+        "topology_only": {
+          "r2": 0.18501808693658228
+        },
+        "all": {
+          "r2": 0.23362922020859578
+        }
+      }
+    },
+    "hypotheses": {
+      "H1_q_vs_gnn_auroc": {
+        "hypothesis": "Higher trophic incoherence q → lower GNN AUROC",
+        "pearson_r": 0.14450653470274244,
+        "pearson_p": 0.6904106725905919,
+        "spearman_r": 0.03669879217087869,
+        "spearman_p": 0.9198294241222617,
+        "verdict": "NOT SUPPORTED"
+      },
+      "H2_spectral_gap_causal": {
+        "hypothesis": "Spectral gap causally predicts GNN AUROC (q held constant)",
+        "pearson_r": 0.23755130629453447,
+        "pearson_p": 0.5087008065118217,
+        "spearman_r": 0.18787878787878787,
+        "spearman_p": 0.603217610029209,
+        "q_range": [
+          0.337099931231621,
+          0.30151134457776363,
+          0.30151134457776363
+        ],
+        "verdict": "WEAK"
+      },
+      "H3_gnn_structural_advantage": {
+        "hypothesis": "GNN AUROC > MultiTableMLP AUROC (2-hop signal advantage)",
+        "mean_gap": 0.03965315069289002,
+        "std_gap": 0.040488858646382415,
+        "t_statistic": 4.268929341102597,
+        "p_value": 0.0004147262148697271,
+        "verdict": "SUPPORTED"
+      },
+      "H4_schema_metrics_predictive": {
+        "hypothesis": "Schema metrics collectively predict GNN AUROC (R² > 0.3)",
+        "note": "See regression_analysis in results",
+        "full_r2": 0.23362922020859578,
+        "verdict": "WEAK"
+      }
+    },
+    "summary_table": [
+      {
+        "db_id": "q0_seed1",
+        "schema_type": "q_controlled",
+        "q": 0.0,
+        "spectral_gap": 1.7320508075688785,
+        "spectral_radius": 0.0,
+        "num_cycles": 0,
+        "single_mlp_auroc": 0.5022217078650221,
+        "multi_mlp_auroc": 0.515916595336,
+        "sage_auroc": 0.5192570666352306,
+        "tmp_auroc": 0.5077503757537042,
+        "gnn_auroc": 0.5135037211944673,
+        "gnn_mlp_gap": -0.0024128741415326838
+      },
+      {
+        "db_id": "q0_seed3",
+        "schema_type": "q_controlled",
+        "q": 0.0,
+        "spectral_gap": 1.9874562299323653,
+        "spectral_radius": 0.0,
+        "num_cycles": 0,
+        "single_mlp_auroc": 0.5189923607525971,
+        "multi_mlp_auroc": 0.5149529460243847,
+        "sage_auroc": 0.5577694923163863,
+        "tmp_auroc": 0.5267264276329056,
+        "gnn_auroc": 0.5422479599746459,
+        "gnn_mlp_gap": 0.027295013950261238
+      },
+      {
+        "db_id": "q0.2_seed3",
+        "schema_type": "q_controlled",
+        "q": 0.21320071635561044,
+        "spectral_gap": 1.063355678685991,
+        "spectral_radius": 0.0,
+        "num_cycles": 0,
+        "single_mlp_auroc": 0.5055698722613992,
+        "multi_mlp_auroc": 0.5108399642937308,
+        "sage_auroc": 0.5409155610404709,
+        "tmp_auroc": 0.5557916537836417,
+        "gnn_auroc": 0.5483536074120564,
+        "gnn_mlp_gap": 0.03751364311832561
+      }
+    ],
+    "mini_validation": [
+      {
+        "db_id": "q0_seed1",
+        "single_mlp": {
+          "test_auroc": 0.4527304292929293,
+          "val_auroc": 0.5038264299802762,
+          "best_epoch": 0,
+          "fisher_ratio": 0.0019509989069774747
+        },
+        "multi_mlp": {
+          "test_auroc": 0.5279356060606061,
+          "val_auroc": 0.5276528599605522,
+          "best_epoch": 69,
+          "fisher_ratio": 0.5529471039772034
+        },
+        "hetero_sage": {
+          "test_auroc": 0.518978851010101,
+          "val_auroc": 0.5596844181459566,
+          "best_epoch": 40,
+          "fisher_ratio": 1.8766200542449951
+        },
+        "tmp": {
+          "test_auroc": 0.47447127525252525,
+          "val_auroc": 0.5302958579881656,
+          "best_epoch": 3,
+          "fisher_ratio": 0.06105194240808487
+        }
+      },
+      {
+        "db_id": "q0.5_seed3",
+        "single_mlp": {
+          "test_auroc": 0.5498306041784303,
+          "val_auroc": 0.520986954055587,
+          "best_epoch": 11,
+          "fisher_ratio": 0.055537473410367966
+        },
+        "multi_mlp": {
+          "test_auroc": 0.5374082439299831,
+          "val_auroc": 0.551332955190017,
+          "best_epoch": 28,
+          "fisher_ratio": 0.200784832239151
+        },
+        "hetero_sage": {
+          "test_auroc": 0.48941276115189153,
+          "val_auroc": 0.5920306296086217,
+          "best_epoch": 3,
+          "fisher_ratio": 0.14461317658424377
+        },
+        "tmp": {
+          "test_auroc": 0.4867306606437041,
+          "val_auroc": 0.5503403289846853,
+          "best_epoch": 1,
+          "fisher_ratio": 0.07677026838064194
+        }
+      }
+    ],
+    "elapsed_seconds": 678.9812216758728
+  },
+  "datasets": [
+    {
+      "dataset": "q0_seed1",
+      "examples": [
+        {
+          "input": "{\"db_id\": \"q0_seed1\", \"seed\": 42, \"schema_edges\": [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5], [2, 4], [2, 5], [4, 7], [4, 6], [5, 6], [5, 7]], \"target_node\": 4, \"q\": 0.0, \"spectral_gap\": 1.73205080756887...",
+          "output": "{\"single_mlp_auroc\": 0.4908459595959596, \"multi_mlp_auroc\": 0.5134548611111112, \"sage_auroc\": 0.518978851010101, \"tmp_auroc\": 0.47447127525252525}",
+          "predict_single_table_mlp": "0.4908",
+          "predict_multi_table_mlp": "0.5135",
+          "predict_hetero_sage": "0.5190",
+          "predict_tmp": "0.4745",
+          "metadata_db_id": "q0_seed1",
+          "metadata_seed": 42,
+          "metadata_schema_type": "q_controlled",
+          "metadata_q": 0.0,
+          "metadata_spectral_gap": 1.7320508075688785,
+          "metadata_spectral_radius": 0.0,
+          "metadata_num_cycles": 0,
+          "metadata_num_articulation_points": 1,
+          "metadata_num_bridges": 1,
+          "metadata_max_in_degree": 2,
+          "metadata_hub_ratio": 0.2727272727272727,
+          "metadata_diameter": 4,
+          "metadata_avg_path_multiplicity": 0.5535714285714286,
+          "metadata_F0": 0.125,
+          "metadata_avg_clustering": 0.0,
+          "metadata_edge_density": 0.19642857142857142
+        },
+        {
+          "input": "{\"db_id\": \"q0_seed1\", \"seed\": 123, \"schema_edges\": [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5], [2, 4], [2, 5], [4, 7], [4, 6], [5, 6], [5, 7]], \"target_node\": 4, \"q\": 0.0, \"spectral_gap\": 1.7320508075688...",
+          "output": "{\"single_mlp_auroc\": 0.47070564752847244, \"multi_mlp_auroc\": 0.5410355759070096, \"sage_auroc\": 0.5183750146765292, \"tmp_auroc\": 0.533129818793785}",
+          "predict_single_table_mlp": "0.4707",
+          "predict_multi_table_mlp": "0.5410",
+          "predict_hetero_sage": "0.5184",
+          "predict_tmp": "0.5331",
+          "metadata_db_id": "q0_seed1",
+          "metadata_seed": 123,
+          "metadata_schema_type": "q_controlled",
+          "metadata_q": 0.0,
+          "metadata_spectral_gap": 1.7320508075688785,
+          "metadata_spectral_radius": 0.0,
+          "metadata_num_cycles": 0,
+          "metadata_num_articulation_points": 1,
+          "metadata_num_bridges": 1,
+          "metadata_max_in_degree": 2,
+          "metadata_hub_ratio": 0.2727272727272727,
+          "metadata_diameter": 4,
+          "metadata_avg_path_multiplicity": 0.5535714285714286,
+          "metadata_F0": 0.125,
+          "metadata_avg_clustering": 0.0,
+          "metadata_edge_density": 0.19642857142857142
+        },
+        {
+          "input": "{\"db_id\": \"q0_seed1\", \"seed\": 456, \"schema_edges\": [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5], [2, 4], [2, 5], [4, 7], [4, 6], [5, 6], [5, 7]], \"target_node\": 4, \"q\": 0.0, \"spectral_gap\": 1.7320508075688...",
+          "output": "{\"single_mlp_auroc\": 0.5451135164706342, \"multi_mlp_auroc\": 0.4932593489898792, \"sage_auroc\": 0.5204173342190614, \"tmp_auroc\": 0.5156500332148022}",
+          "predict_single_table_mlp": "0.5451",
+          "predict_multi_table_mlp": "0.4933",
+          "predict_hetero_sage": "0.5204",
+          "predict_tmp": "0.5157",
+          "metadata_db_id": "q0_seed1",
+          "metadata_seed": 456,
+          "metadata_schema_type": "q_controlled",
+          "metadata_q": 0.0,
+          "metadata_spectral_gap": 1.7320508075688785,
+          "metadata_spectral_radius": 0.0,
+          "metadata_num_cycles": 0,
+          "metadata_num_articulation_points": 1,
+          "metadata_num_bridges": 1,
+          "metadata_max_in_degree": 2,
+          "metadata_hub_ratio": 0.2727272727272727,
+          "metadata_diameter": 4,
+          "metadata_avg_path_multiplicity": 0.5535714285714286,
+          "metadata_F0": 0.125,
+          "metadata_avg_clustering": 0.0,
+          "metadata_edge_density": 0.19642857142857142
+        }
+      ]
+    },
+    {
+      "dataset": "q0_seed3",
+      "examples": [
+        {
+          "input": "{\"db_id\": \"q0_seed3\", \"seed\": 42, \"schema_edges\": [[0, 1], [0, 2], [1, 3], [1, 5], [2, 3], [2, 4], [2, 5], [3, 7], [3, 6], [5, 6], [5, 7]], \"target_node\": 3, \"q\": 0.0, \"spectral_gap\": 1.98745622993236...",
+          "output": "{\"single_mlp_auroc\": 0.5024304617877396, \"multi_mlp_auroc\": 0.49277612746421817, \"sage_auroc\": 0.5589555765595463, \"tmp_auroc\": 0.4969619227653254}",
+          "predict_single_table_mlp": "0.5024",
+          "predict_multi_table_mlp": "0.4928",
+          "predict_hetero_sage": "0.5590",
+          "predict_tmp": "0.4970",
+          "metadata_db_id": "q0_seed3",
+          "metadata_seed": 42,
+          "metadata_schema_type": "q_controlled",
+          "metadata_q": 0.0,
+          "metadata_spectral_gap": 1.9874562299323653,
+          "metadata_spectral_radius": 0.0,
+          "metadata_num_cycles": 0,
+          "metadata_num_articulation_points": 1,
+          "metadata_num_bridges": 1,
+          "metadata_max_in_degree": 2,
+          "metadata_hub_ratio": 0.2727272727272727,
+          "metadata_diameter": 3,
+          "metadata_avg_path_multiplicity": 0.5714285714285714,
+          "metadata_F0": 0.125,
+          "metadata_avg_clustering": 0.0,
+          "metadata_edge_density": 0.19642857142857142
+        },
+        {
+          "input": "{\"db_id\": \"q0_seed3\", \"seed\": 123, \"schema_edges\": [[0, 1], [0, 2], [1, 3], [1, 5], [2, 3], [2, 4], [2, 5], [3, 7], [3, 6], [5, 6], [5, 7]], \"target_node\": 3, \"q\": 0.0, \"spectral_gap\": 1.9874562299323...",
+          "output": "{\"single_mlp_auroc\": 0.531937807094299, \"multi_mlp_auroc\": 0.548596621121357, \"sage_auroc\": 0.6031500302887528, \"tmp_auroc\": 0.5908326041596554}",
+          "predict_single_table_mlp": "0.5319",
+          "predict_multi_table_mlp": "0.5486",
+          "predict_hetero_sage": "0.6032",
+          "predict_tmp": "0.5908",
+          "metadata_db_id": "q0_seed3",
+          "metadata_seed": 123,
+          "metadata_schema_type": "q_controlled",
+          "metadata_q": 0.0,
+          "metadata_spectral_gap": 1.9874562299323653,
+          "metadata_spectral_radius": 0.0,
+          "metadata_num_cycles": 0,
+          "metadata_num_articulation_points": 1,
+          "metadata_num_bridges": 1,
+          "metadata_max_in_degree": 2,
+          "metadata_hub_ratio": 0.2727272727272727,
+          "metadata_diameter": 3,
+          "metadata_avg_path_multiplicity": 0.5714285714285714,
+          "metadata_F0": 0.125,
+          "metadata_avg_clustering": 0.0,
+          "metadata_edge_density": 0.19642857142857142
+        },
+        {
+          "input": "{\"db_id\": \"q0_seed3\", \"seed\": 456, \"schema_edges\": [[0, 1], [0, 2], [1, 3], [1, 5], [2, 3], [2, 4], [2, 5], [3, 7], [3, 6], [5, 6], [5, 7]], \"target_node\": 3, \"q\": 0.0, \"spectral_gap\": 1.9874562299323...",
+          "output": "{\"single_mlp_auroc\": 0.522608813375753, \"multi_mlp_auroc\": 0.5034860894875787, \"sage_auroc\": 0.5112028701008596, \"tmp_auroc\": 0.4923847559737359}",
+          "predict_single_table_mlp": "0.5226",
+          "predict_multi_table_mlp": "0.5035",
+          "predict_hetero_sage": "0.5112",
+          "predict_tmp": "0.4924",
+          "metadata_db_id": "q0_seed3",
+          "metadata_seed": 456,
+          "metadata_schema_type": "q_controlled",
+          "metadata_q": 0.0,
+          "metadata_spectral_gap": 1.9874562299323653,
+          "metadata_spectral_radius": 0.0,
+          "metadata_num_cycles": 0,
+          "metadata_num_articulation_points": 1,
+          "metadata_num_bridges": 1,
+          "metadata_max_in_degree": 2,
+          "metadata_hub_ratio": 0.2727272727272727,
+          "metadata_diameter": 3,
+          "metadata_avg_path_multiplicity": 0.5714285714285714,
+          "metadata_F0": 0.125,
+          "metadata_avg_clustering": 0.0,
+          "metadata_edge_density": 0.19642857142857142
+        }
+      ]
+    },
+    {
+      "dataset": "q0.2_seed3",
+      "examples": [
+        {
+          "input": "{\"db_id\": \"q0.2_seed3\", \"seed\": 42, \"schema_edges\": [[0, 1], [2, 3], [2, 5], [2, 7], [3, 4], [3, 6], [5, 4], [5, 6], [7, 6], [7, 1], [7, 0]], \"target_node\": 6, \"q\": 0.21320071635561044, \"spectral_gap\"...",
+          "output": "{\"single_mlp_auroc\": 0.5105533613623816, \"multi_mlp_auroc\": 0.5245254172506052, \"sage_auroc\": 0.5314052745572685, \"tmp_auroc\": 0.5921773474327939}",
+          "predict_single_table_mlp": "0.5106",
+          "predict_multi_table_mlp": "0.5245",
+          "predict_hetero_sage": "0.5314",
+          "predict_tmp": "0.5922",
+          "metadata_db_id": "q0.2_seed3",
+          "metadata_seed": 42,
+          "metadata_schema_type": "q_controlled",
+          "metadata_q": 0.21320071635561044,
+          "metadata_spectral_gap": 1.063355678685991,
+          "metadata_spectral_radius": 0.0,
+          "metadata_num_cycles": 0,
+          "metadata_num_articulation_points": 1,
+          "metadata_num_bridges": 0,
+          "metadata_max_in_degree": 3,
+          "metadata_hub_ratio": 0.2727272727272727,
+          "metadata_diameter": 4,
+          "metadata_avg_path_multiplicity": 0.35714285714285715,
+          "metadata_F0": 0.125,
+          "metadata_avg_clustering": 0.2708333333333333,
+          "metadata_edge_density": 0.19642857142857142
+        },
+        {
+          "input": "{\"db_id\": \"q0.2_seed3\", \"seed\": 123, \"schema_edges\": [[0, 1], [2, 3], [2, 5], [2, 7], [3, 4], [3, 6], [5, 4], [5, 6], [7, 6], [7, 1], [7, 0]], \"target_node\": 6, \"q\": 0.21320071635561044, \"spectral_gap...",
+          "output": "{\"single_mlp_auroc\": 0.5219801142373598, \"multi_mlp_auroc\": 0.5167336577110218, \"sage_auroc\": 0.5381002750158663, \"tmp_auroc\": 0.5308229320922362}",
+          "predict_single_table_mlp": "0.5220",
+          "predict_multi_table_mlp": "0.5167",
+          "predict_hetero_sage": "0.5381",
+          "predict_tmp": "0.5308",
+          "metadata_db_id": "q0.2_seed3",
+          "metadata_seed": 123,
+          "metadata_schema_type": "q_controlled",
+          "metadata_q": 0.21320071635561044,
+          "metadata_spectral_gap": 1.063355678685991,
+          "metadata_spectral_radius": 0.0,
+          "metadata_num_cycles": 0,
+          "metadata_num_articulation_points": 1,
+          "metadata_num_bridges": 0,
+          "metadata_max_in_degree": 3,
+          "metadata_hub_ratio": 0.2727272727272727,
+          "metadata_diameter": 4,
+          "metadata_avg_path_multiplicity": 0.35714285714285715,
+          "metadata_F0": 0.125,
+          "metadata_avg_clustering": 0.2708333333333333,
+          "metadata_edge_density": 0.19642857142857142
+        },
+        {
+          "input": "{\"db_id\": \"q0.2_seed3\", \"seed\": 456, \"schema_edges\": [[0, 1], [2, 3], [2, 5], [2, 7], [3, 4], [3, 6], [5, 4], [5, 6], [7, 6], [7, 1], [7, 0]], \"target_node\": 6, \"q\": 0.21320071635561044, \"spectral_gap...",
+          "output": "{\"single_mlp_auroc\": 0.4841761411844561, \"multi_mlp_auroc\": 0.4912608179195656, \"sage_auroc\": 0.5532411335482776, \"tmp_auroc\": 0.5443746818258951}",
+          "predict_single_table_mlp": "0.4842",
+          "predict_multi_table_mlp": "0.4913",
+          "predict_hetero_sage": "0.5532",
+          "predict_tmp": "0.5444",
+          "metadata_db_id": "q0.2_seed3",
+          "metadata_seed": 456,
+          "metadata_schema_type": "q_controlled",
+          "metadata_q": 0.21320071635561044,
+          "metadata_spectral_gap": 1.063355678685991,
+          "metadata_spectral_radius": 0.0,
+          "metadata_num_cycles": 0,
+          "metadata_num_articulation_points": 1,
+          "metadata_num_bridges": 0,
+          "metadata_max_in_degree": 3,
+          "metadata_hub_ratio": 0.2727272727272727,
+          "metadata_diameter": 4,
+          "metadata_avg_path_multiplicity": 0.35714285714285715,
+          "metadata_F0": 0.125,
+          "metadata_avg_clustering": 0.2708333333333333,
+          "metadata_edge_density": 0.19642857142857142
+        }
+      ]
+    }
+  ]
+}

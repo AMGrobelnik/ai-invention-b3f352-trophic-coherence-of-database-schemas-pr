@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "source": "relbench",
+    "description": "Schema graph trophic coherence metrics for RelBench databases",
+    "version": "1.0",
+    "num_databases": 10,
+    "databases": [
+      "rel-amazon",
+      "rel-hm",
+      "rel-salt"
+    ],
+    "references": [
+      "RelBench v1: arxiv 2407.20060 (NeurIPS 2024)",
+      "RelBench v2: arxiv 2602.12606",
+      "RelGNN: arxiv 2502.06784 (ICML 2025)"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "relbench_schema_graphs",
+      "examples": [
+        {
+          "input": "rel-amazon",
+          "output": "{\"trophic_incoherence_q\": 0.0, \"trophic_computation_method\": \"networkx_direct\", \"trophic_levels\": {\"review\": 1.0, \"product\": 2.0, \"customer\": 2.0}, \"trophic_differences\": [{\"source\": \"review\", \"target...",
+          "metadata_fold": "full"
+        },
+        {
+          "input": "rel-hm",
+          "output": "{\"trophic_incoherence_q\": 0.0, \"trophic_computation_method\": \"networkx_direct\", \"trophic_levels\": {\"transactions\": 1.0, \"article\": 2.0, \"customer\": 2.0}, \"trophic_differences\": [{\"source\": \"transactio...",
+          "metadata_fold": "full"
+        },
+        {
+          "input": "rel-salt",
+          "output": "{\"trophic_incoherence_q\": 0.0, \"trophic_computation_method\": \"networkx_direct\", \"trophic_levels\": {\"salesdocumentitem\": 1.0, \"salesdocument\": 2.0, \"customer\": 2.0, \"address\": 3.0}, \"trophic_difference...",
+          "metadata_fold": "full"
+        }
+      ]
+    }
+  ]
+}

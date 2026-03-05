@@ -1,0 +1,13 @@
+{
+  "id": "data_id3_it1__opus",
+  "type": "code",
+  "title": "Synthetic Relational Databases with Controlled Trophic Coherence",
+  "summary": "",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260304_021914/3_invention_loop/iter_1/gen_art/data_id3_it1__opus",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260305_025110/4_gen_paper_repo/data_id3_it1__opus",
+  "out_expected_files": {
+    "notebook": "",
+    "mini_data_file": ""
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260305_025110/4_gen_paper_repo/data_id3_it1__opus/data_code_demo.ipynb"
+}

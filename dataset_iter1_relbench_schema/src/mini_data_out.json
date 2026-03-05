@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "source": "relbench",
+    "description": "Schema graph trophic coherence metrics for RelBench databases",
+    "version": "1.0",
+    "num_databases": 10,
+    "databases": [
+      "rel-amazon",
+      "rel-hm",
+      "rel-salt",
+      "rel-event",
+      "rel-arxiv",
+      "rel-stack",
+      "rel-avito",
+      "rel-f1",
+      "rel-ratebeer",
+      "rel-trial"
+    ],
+    "references": [
+      "RelBench v1: arxiv 2407.20060 (NeurIPS 2024)",
+      "RelBench v2: arxiv 2602.12606",
+      "RelGNN: arxiv 2502.06784 (ICML 2025)"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "relbench_schema_graphs",
+      "examples": [
+        {
+          "input": "rel-amazon",
+          "output": "{\"trophic_incoherence_q\": 0.0, \"trophic_computation_method\": \"networkx_direct\", \"trophic_levels\": {\"review\": 1.0, \"product\": 2.0, \"customer\": 2.0}, \"trophic_differences\": [{\"source\": \"review\", \"target\": \"customer\", \"diff\": 1.0}, {\"source\": \"review\", \"target\": \"product\", \"diff\": 1.0}], \"domain\": \"e-commerce\", \"num_tables\": 3, \"num_fk_edges\": 2, \"num_fk_relationships\": 2, \"multi_edge_count\": 0, \"total_rows\": 15000713, \"total_columns\": 15, \"density\": 0.333333, \"has_cycles\": false, \"num_cycles\": 0, \"cycles_capped\": false, \"num_self_loops\": 0, \"max_join_depth\": 1, \"num_weakly_connected_components\": 1, \"num_strongly_connected_components\": 3, \"is_weakly_connected\": true, \"max_in_degree\": 1, \"min_in_degree\": 0, \"mean_in_degree\": 0.6667, \"max_out_degree\": 2, \"min_out_degree\": 0, \"mean_out_degree\": 0.6667, \"schema_edges\": [{\"source\": \"review\", \"target\": \"customer\", \"fk_column\": \"customer_id\"}, {\"source\": \"review\", \"target\": \"product\", \"fk_column\": \"product_id\"}], \"table_names\": [\"product\", \"customer\", \"review\"], \"performance_data\": {\"user-churn\": {\"metric\": \"AUROC\", \"task_type\": \"entity_classification\", \"lgbm\": 52.22, \"gnn\": 70.42, \"gnn_minus_lgbm\": 18.2}, \"item-churn\": {\"metric\": \"AUROC\", \"task_type\": \"entity_classification\", \"lgbm\": 62.54, \"gnn\": 82.81, \"gnn_minus_lgbm\": 20.27}, \"user-ltv\": {\"metric\": \"R2\", \"task_type\": \"entity_regression\", \"lgbm\": -0.092, \"gnn\": 0.172, \"gnn_minus_lgbm\": 0.264}, \"item-ltv\": {\"metric\": \"R2\", \"task_type\": \"entity_regression\", \"lgbm\": 0.001, \"gnn\": 0.032, \"gnn_minus_lgbm\": 0.031}, \"review-rating\": {\"metric\": \"R2\", \"task_type\": \"autocomplete_regression\", \"lgbm\": -0.341, \"gnn\": -0.331, \"gnn_minus_lgbm\": 0.01}}, \"performance_summary\": {\"num_tasks\": 5, \"avg_gnn_minus_lgbm\": 7.755, \"num_gnn_wins\": 5, \"num_lgbm_wins\": 0, \"num_tasks_compared\": 5}}",
+          "metadata_fold": "full"
+        },
+        {
+          "input": "rel-hm",
+          "output": "{\"trophic_incoherence_q\": 0.0, \"trophic_computation_method\": \"networkx_direct\", \"trophic_levels\": {\"transactions\": 1.0, \"article\": 2.0, \"customer\": 2.0}, \"trophic_differences\": [{\"source\": \"transactions\", \"target\": \"customer\", \"diff\": 1.0}, {\"source\": \"transactions\", \"target\": \"article\", \"diff\": 1.0}], \"domain\": \"e-commerce\", \"num_tables\": 3, \"num_fk_edges\": 2, \"num_fk_relationships\": 2, \"multi_edge_count\": 0, \"total_rows\": 32749000, \"total_columns\": 37, \"density\": 0.333333, \"has_cycles\": false, \"num_cycles\": 0, \"cycles_capped\": false, \"num_self_loops\": 0, \"max_join_depth\": 1, \"num_weakly_connected_components\": 1, \"num_strongly_connected_components\": 3, \"is_weakly_connected\": true, \"max_in_degree\": 1, \"min_in_degree\": 0, \"mean_in_degree\": 0.6667, \"max_out_degree\": 2, \"min_out_degree\": 0, \"mean_out_degree\": 0.6667, \"schema_edges\": [{\"source\": \"transactions\", \"target\": \"customer\", \"fk_column\": \"customer_id\"}, {\"source\": \"transactions\", \"target\": \"article\", \"fk_column\": \"article_id\"}], \"table_names\": [\"article\", \"customer\", \"transactions\"], \"performance_data\": {\"item-sales\": {\"metric\": \"R2\", \"task_type\": \"entity_regression\", \"lgbm\": -0.017, \"gnn\": 0.215, \"gnn_minus_lgbm\": 0.232}, \"transactions-price\": {\"metric\": \"R2\", \"task_type\": \"autocomplete_regression\", \"lgbm\": -0.16, \"gnn\": 0.736, \"gnn_minus_lgbm\": 0.896}}, \"performance_summary\": {\"num_tasks\": 2, \"avg_gnn_minus_lgbm\": 0.564, \"num_gnn_wins\": 2, \"num_lgbm_wins\": 0, \"num_tasks_compared\": 2}}",
+          "metadata_fold": "full"
+        },
+        {
+          "input": "rel-salt",
+          "output": "{\"trophic_incoherence_q\": 0.0, \"trophic_computation_method\": \"networkx_direct\", \"trophic_levels\": {\"salesdocumentitem\": 1.0, \"salesdocument\": 2.0, \"customer\": 2.0, \"address\": 3.0}, \"trophic_differences\": [{\"source\": \"salesdocumentitem\", \"target\": \"salesdocument\", \"diff\": 1.0}, {\"source\": \"salesdocumentitem\", \"target\": \"customer\", \"diff\": 1.0}, {\"source\": \"customer\", \"target\": \"address\", \"diff\": 1.0}], \"domain\": \"enterprise-erp\", \"num_tables\": 4, \"num_fk_edges\": 3, \"num_fk_relationships\": 6, \"multi_edge_count\": 1, \"total_rows\": 4257145, \"total_columns\": 31, \"density\": 0.25, \"has_cycles\": false, \"num_cycles\": 0, \"cycles_capped\": false, \"num_self_loops\": 0, \"max_join_depth\": 2, \"num_weakly_connected_components\": 1, \"num_strongly_connected_components\": 4, \"is_weakly_connected\": true, \"max_in_degree\": 1, \"min_in_degree\": 0, \"mean_in_degree\": 0.75, \"max_out_degree\": 2, \"min_out_degree\": 0, \"mean_out_degree\": 0.75, \"schema_edges\": [{\"source\": \"salesdocumentitem\", \"target\": \"salesdocument\", \"fk_column\": \"SALESDOCUMENT\"}, {\"source\": \"salesdocumentitem\", \"target\": \"customer\", \"fk_column\": \"SOLDTOPARTY\"}, {\"source\": \"salesdocumentitem\", \"target\": \"customer\", \"fk_column\": \"SHIPTOPARTY\"}, {\"source\": \"salesdocumentitem\", \"target\": \"customer\", \"fk_column\": \"BILLTOPARTY\"}, {\"source\": \"salesdocumentitem\", \"target\": \"customer\", \"fk_column\": \"PAYERPARTY\"}, {\"source\": \"customer\", \"target\": \"address\", \"fk_column\": \"ADDRESSID\"}], \"table_names\": [\"salesdocumentitem\", \"salesdocument\", \"customer\", \"address\"], \"performance_data\": {\"item-incoterms\": {\"metric\": \"Accuracy\", \"task_type\": \"autocomplete_multiclass\", \"lgbm\": 58.05, \"gnn\": 69.36, \"gnn_minus_lgbm\": 11.31}, \"item-plant\": {\"metric\": \"Accuracy\", \"task_type\": \"autocomplete_multiclass\", \"lgbm\": 59.69, \"gnn\": 99.46, \"gnn_minus_lgbm\": 39.77}, \"item-shippoint\": {\"metric\": \"Accuracy\", \"task_type\": \"autocomplete_multiclass\", \"lgbm\": 5.67, \"gnn\": 98.39, \"gnn_minus_lgbm\": 92.72}, \"sales-group\": {\"metric\": \"Accuracy\", \"task_type\": \"autocomplete_multiclass\", \"lgbm\": 0.94, \"gnn\": 15.76, \"gnn_minus_lgbm\": 14.82}, \"sales-incoterms\": {\"metric\": \"Accuracy\", \"task_type\": \"autocomplete_multiclass\", \"lgbm\": 56.63, \"gnn\": 62.23, \"gnn_minus_lgbm\": 5.6}, \"sales-office\": {\"metric\": \"Accuracy\", \"task_type\": \"autocomplete_multiclass\", \"lgbm\": 59.93, \"gnn\": 99.88, \"gnn_minus_lgbm\": 39.95}, \"sales-payterms\": {\"metric\": \"Accuracy\", \"task_type\": \"autocomplete_multiclass\", \"lgbm\": 5.64, \"gnn\": 37.47, \"gnn_minus_lgbm\": 31.83}, \"sales-shipcond\": {\"metric\": \"Accuracy\", \"task_type\": \"autocomplete_multiclass\", \"lgbm\": 4.91, \"gnn\": 56.85, \"gnn_minus_lgbm\": 51.94}}, \"performance_summary\": {\"num_tasks\": 8, \"avg_gnn_minus_lgbm\": 35.9925, \"num_gnn_wins\": 8, \"num_lgbm_wins\": 0, \"num_tasks_compared\": 8}}",
+          "metadata_fold": "full"
+        }
+      ]
+    }
+  ]
+}

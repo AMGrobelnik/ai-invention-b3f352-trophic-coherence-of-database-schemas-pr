@@ -1,0 +1,505 @@
+{
+  "title": "RelBench Schemas, GNN Performance, and Trophic Coherence Catalog",
+  "summary": "Comprehensive catalog of all 11 RelBench database schemas with directed FK edge lists extracted from source code, published GNN-vs-baseline performance data across 40+ tasks from 4 papers, and a methodology guide for computing trophic coherence q on small schema graphs including edge cases. Includes preliminary q computations for all 11 databases ranging from q=0 (perfectly coherent simple stars and hierarchies) to q=0.468 (complex multi-path schemas like rel-ratebeer). Initial correlation analysis is INCONCLUSIVE: no clear monotonic relationship between schema trophic coherence and GNN advantage, suggesting the hypothesis needs refinement.",
+
+  "answer": "## Part A: Complete Schema Catalog for All 11 RelBench Databases\n\nAll schemas were extracted from the official RelBench source code on GitHub [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], with cross-referencing against the RelBench v1 paper [12] and v2 paper [14]. The direction convention used throughout is FK-to-PK: an edge goes FROM the table containing the foreign key TO the table containing the primary key. This matches the prey-to-predator convention in food web ecology (detail-to-master = energy source-to-consumer).\n\n### V1 Databases (7 databases)\n\n**rel-amazon** (3 tables, 2 FK edges) [1]: Tables: product, customer, review. FK edges: review->customer (via customer_id), review->product (via product_id). Simple star topology with review as the sole basal node (in-degree 0). Product and customer are sink nodes (out-degree 0).\n\n**rel-hm** (3 tables, 2 FK edges) [4]: Tables: article, customer, transactions. FK edges: transactions->customer (via customer_id), transactions->article (via article_id). Identical star topology to rel-amazon with transactions as basal node.\n\n**rel-event** (5 tables, 7 FK edges across 6 unique directed pairs) [5]: Tables: users, events, event_attendees, event_interest, user_friends. FK edges: events->users, event_attendees->events, event_attendees->users, event_interest->events, event_interest->users, user_friends->users (via user col), user_friends->users (via friend col). The user_friends table has two FK columns both referencing users, creating parallel edges in the schema graph. Users is the universal sink receiving edges from all other tables. Basal nodes: event_attendees, event_interest, user_friends.\n\n**rel-f1** (9 tables, 13 FK edges) [2]: Tables: circuits, constructors, drivers, races, results, standings, constructor_results, constructor_standings, qualifying. FK edges: races->circuits; results->races, results->drivers, results->constructors; standings->races, standings->drivers; constructor_results->races, constructor_results->constructors; constructor_standings->races, constructor_standings->constructors; qualifying->races, qualifying->drivers, qualifying->constructors. CRITICAL FINDING: Despite having 9 tables and 13 edges, this is a PERFECTLY HIERARCHICAL 3-level schema. Level 1 (basal): results, standings, constructor_results, constructor_standings, qualifying. Level 2: races, drivers, constructors. Level 3 (sink): circuits. Every single edge connects nodes exactly one level apart, making this schema have perfect trophic coherence (q=0) despite its apparent complexity.\n\n**rel-stack** (7 tables, 11 FK edges including 1 self-loop) [3]: Tables: users, posts, comments, badges, postLinks, postHistory, votes. FK edges: posts->users (OwnerUserId), posts->posts (ParentId, SELF-LOOP), comments->users, comments->posts, badges->users, postLinks->posts (PostId), postLinks->posts (RelatedPostId), postHistory->posts, postHistory->users, votes->posts, votes->users. UNIQUE FEATURE: The posts->posts self-loop via ParentId represents Q&A parent-child relationships and is the ONLY self-loop across all 11 RelBench databases. PostLinks also creates parallel edges to posts. The RelGNN paper specifically identifies this self-loop as a challenge for standard heterogeneous GNNs [13]. Basal nodes: comments, badges, postLinks, postHistory, votes.\n\n**rel-avito** (8 tables, 11 FK edges) [6]: Tables: UserInfo, AdsInfo, Location, Category, SearchInfo, PhoneRequestsStream, SearchStream, VisitStream. FK edges: AdsInfo->Location, AdsInfo->Category, SearchInfo->UserInfo, SearchInfo->Location, SearchInfo->Category, PhoneRequestsStream->UserInfo, PhoneRequestsStream->AdsInfo, SearchStream->SearchInfo, SearchStream->AdsInfo, VisitStream->UserInfo, VisitStream->AdsInfo. Three stream tables (basal) feed into intermediate tables (AdsInfo, SearchInfo) which reference dimension tables (UserInfo, Location, Category). Multi-path topology with 3 depth levels.\n\n**rel-trial** (15 tables, 15 FK edges) [7]: The largest v1 schema. Tables: studies, outcomes, outcome_analyses, drop_withdrawals, reported_event_totals, designs, eligibilities, interventions, conditions, facilities, sponsors, interventions_studies, conditions_studies, sponsors_studies, facilities_studies. FK edges: outcomes->studies, outcome_analyses->studies, outcome_analyses->outcomes, drop_withdrawals->studies, reported_event_totals->studies, designs->studies, eligibilities->studies, interventions_studies->studies, interventions_studies->interventions, conditions_studies->studies, conditions_studies->conditions, sponsors_studies->studies, sponsors_studies->sponsors, facilities_studies->studies, facilities_studies->facilities. Near-star topology centered on studies. The outcome_analyses table creates the key shortcut: it FKs to both outcomes AND directly to studies, while outcomes also FKs to studies. Nine basal nodes (all the detail/junction tables with in-degree 0).\n\n### V2 Databases (4 databases)\n\n**rel-arxiv** (6 tables, 6 FK edges across 5 unique pairs) [10]: Tables: papers, categories, citations, paperCategories, authors, paperAuthors. FK edges: citations->papers (Paper_ID), citations->papers (References_Paper_ID), paperCategories->papers, paperCategories->categories, paperAuthors->papers, paperAuthors->authors. The citations table has parallel edges to papers (two FK columns), representing paper-cites-paper relationships. Star centered on papers. Basal: citations, paperCategories, paperAuthors.\n\n**rel-salt** (4 tables, 6 FK edges across 3 unique pairs) [9]: Tables: salesdocumentitem, salesdocument, customer, address. FK edges: salesdocumentitem->salesdocument (SALESDOCUMENT), salesdocumentitem->customer (SOLDTOPARTY), salesdocumentitem->customer (SHIPTOPARTY), salesdocumentitem->customer (BILLTOPARTY), salesdocumentitem->customer (PAYERPARTY), customer->address (ADDRESSID). Simplest v2 schema. Four parallel FK columns from salesdocumentitem to customer represent distinct party roles. Chain-with-branch topology: salesdocumentitem->(salesdocument, customer->address).\n\n**rel-ratebeer** (13 tables, 21 FK edges) [8]: The most complex schema across all 11 databases. Tables: beers, brewers, beer_styles, countries, users, beer_ratings, availability, beer_upcs, favorites, places, place_ratings, place_types, states. FK edges: beers->brewers, beers->beer_styles, brewers->countries, brewers->states, brewers->place_types, beer_ratings->users, beer_ratings->beers, beer_ratings->availability, availability->beers, availability->places, availability->countries, availability->users, beer_upcs->beers, favorites->users, favorites->beers, places->states, places->place_types, places->countries, place_ratings->places, place_ratings->users, states->countries. Multiple alternative paths create 5 effective depth levels (e.g., beer_ratings->beers directly vs beer_ratings->availability->beers). Key shortcut chains create high trophic incoherence. Basal: beer_ratings, beer_upcs, favorites, place_ratings.\n\n**rel-mimic** (6 tables, 11 FK edges) [11]: Tables: patients, admissions, icustays, procedureevents, d_items, chartevents. FK edges: admissions->patients, icustays->admissions, icustays->patients, procedureevents->admissions, procedureevents->d_items, procedureevents->icustays, procedureevents->patients, chartevents->admissions, chartevents->d_items, chartevents->icustays, chartevents->patients. Hierarchical chain with extensive shortcuts: procedureevents and chartevents each directly FK to patients, admissions, icustays, AND d_items (4 FKs each), despite the chain icustays->admissions->patients existing. This creates high trophic incoherence. Basal: procedureevents, chartevents.\n\n## Part B: Published GNN-vs-Baseline Performance Results\n\n### V1 Entity Classification (AUROC, higher is better)\n\nThe Rel-LLM paper [15] provides exact reproductions of RelBench v1 baselines comparing LightGBM against RDL (heterogeneous GNN):\n\n- **rel-amazon**: user-churn LightGBM 52.22 vs RDL 70.42 (gap +18.2), item-churn 62.54 vs 82.81 (gap +20.3) [15]\n- **rel-hm**: user-churn 55.21 vs 69.88 (gap +14.7) [15]\n- **rel-f1**: driver-dnf 68.85 vs 72.62 (gap +3.8), driver-top3 73.93 vs 75.54 (gap +1.6) [15]\n- **rel-stack**: user-engagement 63.39 vs 90.59 (gap +27.2), user-badge 63.43 vs 88.86 (gap +25.4) [15]\n- **rel-trial**: study-outcome 70.09 vs 68.60 (gap -1.5, LightGBM wins!) [15]\n- **rel-event**: user-repeat 68.04 vs 76.89 (gap +8.9), user-ignore 79.93 vs 81.62 (gap +1.7) [15]\n- **rel-avito**: user-visits 53.05 vs 66.20 (gap +13.2), user-clicks 53.60 vs 65.90 (gap +12.3) [15]\n\nThe average classification AUROC gap across all tasks is +12.14 points in favor of GNN [15].\n\n### V1 Entity Regression (MAE, lower is better)\n\nFrom the same source [15]:\n- **rel-amazon**: user-ltv LightGBM 16.783 vs RDL 14.313 (14.7% improvement), item-ltv 60.569 vs 50.053 (17.4%) [15]\n- **rel-hm**: item-sales 0.076 vs 0.056 (26.3% improvement) [15]\n- **rel-f1**: driver-position 4.170 vs 4.022 (3.5%) [15]\n- **rel-stack**: post-votes 0.068 vs 0.065 (4.4%) [15]\n- **rel-trial**: study-adverse 44.011 vs 44.473 (-1.0%, LightGBM better), site-success 0.425 vs 0.400 (5.9%) [15]\n- **rel-event**: user-attendance 0.264 vs 0.258 (2.3%) [15]\n- **rel-avito**: ad-ctr 0.041 vs 0.041 (0.0%) [15]\n\n### V2 Results\n\nFrom the RelBench v2 paper [14], GNN advantages are often dramatic on new task types:\n\n**Autocomplete Binary Classification (AUROC)**: rel-avito searchinfo-isuserloggedon LightGBM 59.09 vs GNN 82.57 (+23.5); rel-trial eligibilities-adult 58.10 vs 94.91 (+36.8); rel-trial eligibilities-child 59.78 vs 87.25 (+27.5); rel-trial studies-has_dmc 76.47 vs 78.21 (+1.7); rel-event event_interest-interested 51.25 vs 54.16 (+2.9); rel-event event_interest-not_interested 52.88 vs 60.40 (+7.5) [14]. One negative result: rel-avito searchstream-click 68.33 vs 55.92 (-12.4) [14].\n\n**Autocomplete Multiclass (Accuracy%)**: rel-salt item-plant LightGBM 60.97 vs GNN 99.70 (+38.7); rel-salt item-shippoint 4.72 vs 98.54 (+93.8); rel-stack badges-class 1.93 vs 79.97 (+78.0) [14].\n\n**Autocomplete Regression (R-squared)**: rel-hm transactions-price LightGBM -0.160 vs GNN 0.736 (+0.90); rel-ratebeer beer_ratings-total_score -0.014 vs 0.394 (+0.41); rel-f1 results-position -2.437 vs 0.394 (+2.83) [14].\n\n**Entity Classification (v2 databases)**: rel-arxiv paper-citation LightGBM 71.21 vs GNN 82.50 (+11.3 AUROC); rel-ratebeer user-churn 83.92 vs 94.27 (+10.4); rel-ratebeer beer-churn 76.21 vs 78.67 (+2.5); rel-arxiv author-category (multiclass) 2.01% vs 50.74% (+48.7) [14].\n\n**Entity Regression (v2)**: rel-arxiv author-publication R-sq LightGBM -0.210 vs GNN 0.249 (+0.46); rel-hm item-sales -0.017 vs 0.215 (+0.23); rel-ratebeer user-count -0.170 vs 0.625 (+0.80) [14].\n\n**Recommendation (MAP)**: rel-arxiv paper-cocitation LightGBM 11.01 vs ID-GNN(4) 35.39 (+24.4); rel-f1 driver-circuit LightGBM 57.77 vs ID-GNN(4) 76.18 (+18.4) [14].\n\n### RelGNN Results\n\nThe RelGNN paper [13] reports that RelGNN surpasses all baselines on 27 of 30 RelBench v1 tasks with improvements up to 25% (on rel-trial site-success) [13]. More than 4% improvement over standard heterogeneous GNN on 17 of 30 tasks [13]. Gains are most pronounced on datasets with complex primary-foreign key structures, particularly rel-f1 [13]. The rel-stack self-loop (posts->posts) presents a unique challenge not seen in other datasets [13]. Standard heterogeneous GNNs create redundancy and imbalance through two-hop message passing, while RelGNN uses direct atomic routes [13].\n\n### Per-Database Average Classification Gap (v1)\n\nAveraging across classification tasks per database from v1 results [15]: rel-amazon +19.24 AUROC (2 tasks), rel-hm +14.67 (1 task), rel-f1 +2.69 (2 tasks), rel-stack +26.32 (2 tasks), rel-trial -1.49 (1 task), rel-event +5.27 (2 tasks), rel-avito +12.73 (2 tasks).\n\n## Part C: Trophic Coherence Methodology Guide\n\n### Standard Definition (Johnson et al. 2014)\n\nThe trophic level of a node is defined as s_i = 1 + (1/k_in_i) * sum_j(a_ji * s_j), where a_ji = 1 if edge j->i exists, and k_in_i is the in-degree [16]. Basal nodes (in-degree 0) are assigned s = 1 by convention [16]. The trophic difference for each directed edge i->j is x_ij = s_j - s_i [16]. A key mathematical property is that the mean trophic difference <x> always equals exactly 1 when there are no self-loops [16]. The trophic incoherence parameter is q = sqrt(<x-squared> - 1), which equals the standard deviation of the trophic differences when the mean is 1 [16]. q = 0 means perfect coherence: all edges span exactly one level [16]. The computation requires that every node has a path from at least one basal node, and at least one basal node must exist [16]. The matrix formulation is: Lambda * s = v, where Lambda = diag(k_in) - A^T, and v is the vector of in-degrees [16].\n\n### Generalized Definition (MacKay, Johnson & Sansom 2020)\n\nThe generalized formulation solves Lambda * h = v where Lambda = diag(u) - W - W^T (a graph Laplacian), u_n is total weight (in + out), and v_n is the imbalance (in-weight minus out-weight) [17]. The generalized incoherence is F_0 = sum(w_mn * (h_n - h_m - 1)^2) / sum(w_mn), which is a weighted mean squared deviation of height differences from unity [17]. F_0 ranges in [0,1]: F_0 = 0 is perfectly coherent, F_0 = 1 is maximally incoherent [17]. The KEY ADVANTAGE is that this definition does NOT require basal nodes and works on ANY directed network [17]. It has an electrical interpretation where edge weights are conductances and imbalance is injected current [17]. This formulation is NOT implemented in NetworkX and requires custom implementation [17, 18].\n\n### NetworkX Implementation\n\nNetworkX provides three functions for trophic analysis [18]: trophic_levels() constructs a normalized adjacency matrix, removes basal nodes (identified as in-degree == 0), and solves (I-p)^{-1} via matrix inversion [18]. trophic_differences() computes x_ij = s_j - s_i for each edge [18]. trophic_incoherence_parameter(G, cannibalism=False) computes np.std() of all trophic differences [18]. The cannibalism parameter controls self-loop handling: when False (default), self-loops are removed via nx.selfloop_edges() before computing differences; when True, self-loops are included, contributing trophic difference 0 [18]. The function raises NetworkXError with message 'This graph has no basal nodes' when no in-degree-0 nodes exist, and 'not every node has path from basal node' when unreachable nodes exist or matrix inversion fails [18]. The @not_implemented_for('undirected') decorator restricts to directed graphs [18].\n\nIMPORTANT SUBTLETY: NetworkX uses np.std() (actual standard deviation) rather than sqrt(<x^2> - 1) [18]. When mean(x) = 1 (no self-loops), these are equivalent since var(x) = <x^2> - <x>^2 = <x^2> - 1 [18]. With self-loops and cannibalism=True, mean(x) < 1, so std(x) differs from sqrt(<x^2> - 1).\n\n### Looplessness Connection (Johnson & Jones 2017)\n\nTrophic coherence determines feedback loop structure through a 'loop exponent' tau [19]. The expected number of cycles of length nu scales as m_nu proportional to e^(tau*nu) [19]. Two regimes exist: when tau < 0 (high coherence, small q), cycles decrease exponentially with length (loopless regime); when tau > 0 (low coherence, large q), cycles increase exponentially (loopful regime) [19]. The leading eigenvalue of the adjacency matrix satisfies lambda_1 approximately equals e^tau [19]. Empirically, this framework correctly classified 87% of 62 real networks into loopless vs loopful regimes, and 74% of food webs had negative tau [19]. RELEVANCE TO RELBENCH: Schema cycles (like rel-stack posts->posts self-loop) are exactly the structures that make GNN message passing harder. High coherence implies fewer feedback loops, hence a cleaner message passing hierarchy that is potentially easier for GNNs to learn [19].\n\n### Edge Cases for RelBench Schemas\n\n**Self-loops**: Only rel-stack has a self-loop (posts->posts via ParentId) [3]. Use NetworkX cannibalism=False (default) to exclude self-loops from q computation [18]. Also compute with cannibalism=True for comparison. Without self-loop: q = 0.298; with self-loop (using std): q = 0.412.\n\n**No basal nodes**: NONE of the 11 RelBench databases has this problem [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]. All 11 databases have at least one table with in-degree 0 in the FK->PK direction. If a database DID have all tables referencing each other (full cycle at schema level), the standard definition would fail and the generalized MacKay 2020 definition [17] should be used instead.\n\n**Very small graphs**: rel-amazon and rel-hm (3 tables, 2 edges each) [1, 4] and rel-salt (4 tables, 3 unique edges) [9] have q=0 trivially due to topological simplicity. With only 2-3 edges, q has limited discriminative power.\n\n**Parallel edges**: Four databases have parallel FK edges: rel-event (user_friends->users x2) [5], rel-arxiv (citations->papers x2) [10], rel-salt (salesdocumentitem->customer x4) [9], rel-stack (postLinks->posts x2) [3]. For standard trophic coherence on the simple graph, collapse parallel edges. For weighted analysis, each FK column contributes weight 1. The result is identical because all parallel edges connect the same level pair.\n\n**Direction convention**: FK->PK (child->parent, detail->master) matches prey->predator: detail tables (data producers/sources) point to master tables (data consumers/aggregators). Junction/detail tables with no incoming FKs = basal species. Master tables with no outgoing FKs = top predators (sinks).\n\n## Part D: Preliminary Trophic Coherence Computations\n\nUsing the standard definition [16] on the simple schema graphs (collapsing parallel edges, direction FK->PK), I computed trophic levels and the incoherence parameter q for all 11 databases.\n\n### Databases with Perfect Coherence (q = 0)\n\n**rel-amazon** (q=0): Trophic levels: review=1.0, product=2.0, customer=2.0. All edges span exactly 1 level [1, 16].\n\n**rel-hm** (q=0): Trophic levels: transactions=1.0, article=2.0, customer=2.0. Identical structure to rel-amazon [4, 16].\n\n**rel-salt** (q=0): Trophic levels: salesdocumentitem=1.0, salesdocument=2.0, customer=2.0, address=3.0. Clean chain with branch, all edges span 1 level [9, 16].\n\n**rel-arxiv** (q=0): Trophic levels: citations=1.0, paperCategories=1.0, paperAuthors=1.0, papers=2.0, categories=2.0, authors=2.0. Star topology, all edges span 1 level [10, 16].\n\n**rel-f1** (q=0): Trophic levels: results=1.0, standings=1.0, constructor_results=1.0, constructor_standings=1.0, qualifying=1.0, races=2.0, drivers=2.0, constructors=2.0, circuits=3.0. Despite 9 tables and 13 edges, this is a perfectly hierarchical 3-level schema where every edge connects adjacent levels [2, 16].\n\n### Databases with Non-Zero Incoherence\n\n**rel-trial** (q=0.245): Trophic levels: 9 basal tables at s=1.0, outcomes=2.0, interventions/conditions/facilities/sponsors=2.0, studies=2.1. The incoherence arises from the outcome_analyses->studies shortcut (bypasses outcomes->studies). Studies gets non-integer level 2.1 due to mixed-depth incoming edges (nine from level 1 and one from level 2) [7, 16]. Trophic differences range from 0.1 (outcomes->studies) to 1.1 (basal->studies).\n\n**rel-avito** (q=0.247): Trophic levels: 3 stream tables at 1.0, AdsInfo=2.0, SearchInfo=2.0, UserInfo=2.333, Location=3.0, Category=3.0. Incoherence from UserInfo receiving edges from both level-1 streams and level-2 SearchInfo [6, 16].\n\n**rel-stack** (q=0.298, cannibalism=False): Trophic levels (excl self-loop): 5 basal tables at 1.0, posts=2.0, users=2.2. Incoherence from shortcut edges: multiple basal tables connect to both posts (level 2.0) and users (level 2.2), creating differences of 1.0 and 1.2 respectively, while posts->users has difference only 0.2 [3, 16, 18]. With cannibalism=True (including self-loop), the standard deviation rises to q=0.412 because the self-loop adds a difference of 0 [18].\n\n**rel-event** (q=0.354): Trophic levels: event_attendees=1.0, event_interest=1.0, user_friends=1.0, events=2.0, users=2.25. Incoherence from shortcut edges: event_attendees and event_interest connect to both events (diff=1) and directly to users (diff=1.25), while events->users has difference only 0.25 [5, 16].\n\n**rel-mimic** (q=0.435): Trophic levels: procedureevents=1.0, chartevents=1.0, d_items=2.0, icustays=2.0, admissions=2.333, patients=2.583. High incoherence from extensive shortcuts: procedureevents and chartevents directly FK to patients (diff=1.583) despite the chain icustays->admissions->patients existing. Edge differences range from 0.25 (admissions->patients) to 1.583 (procedureevents->patients) [11, 16].\n\n**rel-ratebeer** (q=0.468): HIGHEST incoherence across all 11 databases. Trophic levels span 5 effective depth levels: beer_ratings/beer_upcs/favorites/place_ratings=1.0, availability=2.0, beers/users=2.25, places=2.5, brewers/beer_styles=3.25, states/place_types=3.875, countries=3.906. Multiple alternative paths create a wide range of trophic differences from 0.031 (states->countries) to 1.906 (availability->countries) [8, 16].\n\n### Summary Table\n\n| Database | Tables | FK Edges | Self-loops | q | Topology |\n|----------|--------|----------|------------|-------|----------|\n| rel-amazon | 3 | 2 | 0 | 0.000 | Simple star |\n| rel-hm | 3 | 2 | 0 | 0.000 | Simple star |\n| rel-salt | 4 | 3 | 0 | 0.000 | Chain+branch |\n| rel-arxiv | 6 | 5 | 0 | 0.000 | Star |\n| rel-f1 | 9 | 13 | 0 | 0.000 | Perfect 3-level hierarchy |\n| rel-trial | 15 | 15 | 0 | 0.245 | Star with shortcut |\n| rel-avito | 8 | 11 | 0 | 0.247 | Multi-path |\n| rel-stack | 7 | 10 | 1 | 0.298 | Two-hub with self-loop |\n| rel-event | 5 | 6 | 0 | 0.354 | Hierarchical with shortcuts |\n| rel-mimic | 6 | 11 | 0 | 0.435 | Chain with shortcuts |\n| rel-ratebeer | 13 | 21 | 0 | 0.468 | Complex multi-path |\n\n### Preliminary Correlation with GNN Performance: INCONCLUSIVE\n\nComparing trophic coherence q with average GNN-vs-LightGBM classification gap (AUROC points) from v1 results [15]:\n\n- q=0 group: rel-amazon (+19.2), rel-hm (+14.7), rel-f1 (+2.7) -> average gap +12.2 AUROC\n- q>0 group: rel-avito (+12.7, q=0.247), rel-trial (-1.5, q=0.245), rel-stack (+26.3, q=0.298), rel-event (+5.3, q=0.354) -> average gap +10.7 AUROC\n\nThere is NO clear monotonic relationship between q and GNN advantage [15]. The enormous variance WITHIN each group undermines simple correlation: rel-f1 (q=0, perfectly coherent) has only +2.69 gap while rel-stack (q=0.298, moderately incoherent) has the largest gap at +26.32 [15].\n\nSeveral confounding factors explain this: (1) Task difficulty and nature varies across databases [12, 15]; (2) Data volume and feature richness differ dramatically [12]; (3) The basic heterogeneous GNN may not optimally exploit schema structure [13]; (4) rel-stack has uniquely high GNN advantage possibly due to temporal/engagement patterns rather than schema structure [15]; (5) rel-trial study-outcome is the only task where LightGBM beats GNN, possibly due to text-heavy clinical features [15].\n\nCritically, the RelGNN paper reports gains are MOST PRONOUNCED on rel-f1 (the complex schema with q=0) [13]. This suggests that schema complexity (number of tables, hub/bridge structure) matters more than trophic incoherence for advanced GNN architectures. The basic heterogeneous GNN may not fully exploit the hierarchical structure that trophic coherence measures [13].\n\n**Confidence Levels**: HIGH for schema data (extracted directly from source code) [1-11]. HIGH for performance data (from published papers) [14, 15]. MODERATE for trophic computations (hand-computed from schema edge lists, should be verified programmatically using NetworkX). LOW for correlation conclusions (only 7 v1 data points with many confounders).\n\n**What would change conclusions**: (1) Programmatic verification of q values using NetworkX on actual schema graphs; (2) Per-task rather than per-database correlation analysis; (3) Including v2 performance data for rel-ratebeer (q=0.468) and rel-mimic (q=0.435); (4) Testing whether the generalized F_0 measure [17] shows different patterns than standard q; (5) Investigating whether the looplessness framework [19] provides better discrimination by computing the loop exponent tau rather than raw q.",
+
+  "sources": [
+    {
+      "index": 1,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/amazon.py",
+      "title": "RelBench Amazon dataset source code",
+      "summary": "Exact FK schema definition for rel-amazon: 3 tables (product, customer, review), 2 FK edges from review to customer and product"
+    },
+    {
+      "index": 2,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/f1.py",
+      "title": "RelBench F1 dataset source code",
+      "summary": "Exact FK schema for rel-f1: 9 tables, 13 FK edges forming a perfectly hierarchical 3-level structure"
+    },
+    {
+      "index": 3,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/stack.py",
+      "title": "RelBench Stack dataset source code",
+      "summary": "FK schema with unique self-loop (posts to posts via ParentId), 7 tables, 11 FK edges total"
+    },
+    {
+      "index": 4,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/hm.py",
+      "title": "RelBench H&M dataset source code",
+      "summary": "Exact FK schema: 3 tables (article, customer, transactions), 2 FK edges in star topology"
+    },
+    {
+      "index": 5,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/event.py",
+      "title": "RelBench Event dataset source code",
+      "summary": "FK schema: 5 tables with parallel edges (user_friends to users via 2 columns), 7 total FK edges"
+    },
+    {
+      "index": 6,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/avito.py",
+      "title": "RelBench Avito dataset source code",
+      "summary": "FK schema: 8 tables, 11 FK edges, multi-level stream-to-entity-to-dimension topology"
+    },
+    {
+      "index": 7,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/trial.py",
+      "title": "RelBench Trial dataset source code",
+      "summary": "Largest v1 schema: 15 tables, 15 FK edges, star centered on studies with outcome_analyses shortcut"
+    },
+    {
+      "index": 8,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/ratebeer.py",
+      "title": "RelBench RateBeer dataset source code",
+      "summary": "Most complex schema across all 11 databases: 13 tables, 21 FK edges, 5 depth levels"
+    },
+    {
+      "index": 9,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/salt.py",
+      "title": "RelBench SALT dataset source code",
+      "summary": "FK schema: 4 tables with 4 parallel customer party-role FK edges, chain topology"
+    },
+    {
+      "index": 10,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/arxiv.py",
+      "title": "RelBench arXiv dataset source code",
+      "summary": "FK schema: 6 tables with parallel citations-to-papers edges, star topology centered on papers"
+    },
+    {
+      "index": 11,
+      "url": "https://github.com/snap-stanford/relbench/blob/main/relbench/datasets/mimic.py",
+      "title": "RelBench MIMIC dataset source code",
+      "summary": "FK schema: 6 tables, 11 FK edges, hierarchical chain with extensive shortcut edges creating high incoherence"
+    },
+    {
+      "index": 12,
+      "url": "https://arxiv.org/html/2407.20060v1",
+      "title": "RelBench: A Benchmark for Deep Learning on Relational Databases (NeurIPS 2024)",
+      "summary": "Original RelBench v1 paper defining 7 databases, 30 tasks across entity classification, regression, and recommendation"
+    },
+    {
+      "index": 13,
+      "url": "https://arxiv.org/html/2502.06784v2",
+      "title": "RelGNN: Composite Message Passing for Relational Deep Learning (ICML 2025)",
+      "summary": "SOTA on 27/30 v1 tasks with up to 25% improvement; discusses schema complexity effects, identifies rel-f1 hub/bridge structure and rel-stack self-loop as key structural challenges"
+    },
+    {
+      "index": 14,
+      "url": "https://arxiv.org/html/2602.12606v1",
+      "title": "RelBench v2: A Large-Scale Benchmark and Repository for Relational Data",
+      "summary": "Introduces 4 new databases (arxiv, salt, ratebeer, mimic) with autocomplete and forecasting tasks; detailed performance tables showing large GNN advantages"
+    },
+    {
+      "index": 15,
+      "url": "https://arxiv.org/html/2411.11829v1",
+      "title": "Tackling prediction tasks in relational databases with LLMs (Rel-LLM)",
+      "summary": "Reproduces RelBench v1 baselines with exact AUROC and MAE numbers for LightGBM and RDL across all 7 v1 databases and 21 tasks"
+    },
+    {
+      "index": 16,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4273378/",
+      "title": "Trophic coherence determines food-web stability (Johnson et al. 2014)",
+      "summary": "Original definition of trophic levels, trophic differences, and incoherence parameter q; matrix formulation requiring basal nodes"
+    },
+    {
+      "index": 17,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540772/",
+      "title": "When do networks have distinct ground states? (MacKay, Johnson & Sansom 2020)",
+      "summary": "Generalized trophic coherence F_0 via Laplacian formulation; works without basal nodes; range [0,1]; not in NetworkX"
+    },
+    {
+      "index": 18,
+      "url": "https://networkx.org/documentation/stable/_modules/networkx/algorithms/centrality/trophic.html",
+      "title": "NetworkX trophic coherence implementation",
+      "summary": "Python implementation of trophic_levels(), trophic_differences(), trophic_incoherence_parameter() with cannibalism flag and matrix inversion approach"
+    },
+    {
+      "index": 19,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5465891/",
+      "title": "Looplessness in networks is linked to trophic coherence (Johnson & Jones 2017)",
+      "summary": "Loop exponent tau links coherence to cycle abundance; two regimes (loopless/loopful); 87% classification accuracy on 62 real networks"
+    }
+  ],
+
+  "follow_up_questions": [
+    "Does the generalized trophic incoherence F_0 (MacKay 2020) show a different correlation pattern with GNN performance than standard q, particularly for databases where q=0 trivially due to small size?",
+    "Would computing trophic coherence on the INSTANCE-level heterogeneous graph (actual rows as nodes, not just tables) provide more discriminative signal for predicting GNN learnability than the schema-level computation?",
+    "Can the trophic coherence hypothesis be rescued by conditioning on schema size, or does the RelGNN finding that hub/bridge structure matters more than shortcut complexity suggest a fundamentally different structural measure is needed?"
+  ],
+
+  "detailed_data": {
+    "part_a_schema_catalog": {
+      "description": "Complete schema catalog for all 11 RelBench databases. Direction convention: FK->PK = edge from table containing foreign key TO table containing primary key.",
+
+      "v1_databases": {
+        "rel-amazon": {
+          "num_tables": 3,
+          "tables": ["product", "customer", "review"],
+          "fk_edges": [
+            {"from_table": "review", "from_col": "customer_id", "to_table": "customer"},
+            {"from_table": "review", "from_col": "product_id", "to_table": "product"}
+          ],
+          "num_fk_edges": 2,
+          "self_loops": [],
+          "parallel_edges": [],
+          "basal_nodes": ["review"],
+          "sink_nodes": ["product", "customer"],
+          "max_depth": 2,
+          "topology": "star_from_review"
+        },
+        "rel-hm": {
+          "num_tables": 3,
+          "tables": ["article", "customer", "transactions"],
+          "fk_edges": [
+            {"from_table": "transactions", "from_col": "customer_id", "to_table": "customer"},
+            {"from_table": "transactions", "from_col": "article_id", "to_table": "article"}
+          ],
+          "num_fk_edges": 2,
+          "self_loops": [],
+          "parallel_edges": [],
+          "basal_nodes": ["transactions"],
+          "sink_nodes": ["article", "customer"],
+          "max_depth": 2,
+          "topology": "star_from_transactions"
+        },
+        "rel-event": {
+          "num_tables": 5,
+          "tables": ["users", "events", "event_attendees", "event_interest", "user_friends"],
+          "fk_edges": [
+            {"from_table": "events", "from_col": "user_id", "to_table": "users"},
+            {"from_table": "event_attendees", "from_col": "event", "to_table": "events"},
+            {"from_table": "event_attendees", "from_col": "user_id", "to_table": "users"},
+            {"from_table": "event_interest", "from_col": "event", "to_table": "events"},
+            {"from_table": "event_interest", "from_col": "user", "to_table": "users"},
+            {"from_table": "user_friends", "from_col": "user", "to_table": "users"},
+            {"from_table": "user_friends", "from_col": "friend", "to_table": "users"}
+          ],
+          "num_fk_edges": 7,
+          "num_unique_directed_pairs": 6,
+          "self_loops": [],
+          "parallel_edges": [{"from": "user_friends", "to": "users", "count": 2}],
+          "basal_nodes": ["event_attendees", "event_interest", "user_friends"],
+          "sink_nodes": ["users"],
+          "max_depth": 3,
+          "topology": "hierarchical_users_as_sink"
+        },
+        "rel-f1": {
+          "num_tables": 9,
+          "tables": ["circuits", "constructors", "drivers", "races", "results", "standings", "constructor_results", "constructor_standings", "qualifying"],
+          "fk_edges": [
+            {"from_table": "races", "from_col": "circuitId", "to_table": "circuits"},
+            {"from_table": "results", "from_col": "raceId", "to_table": "races"},
+            {"from_table": "results", "from_col": "driverId", "to_table": "drivers"},
+            {"from_table": "results", "from_col": "constructorId", "to_table": "constructors"},
+            {"from_table": "standings", "from_col": "raceId", "to_table": "races"},
+            {"from_table": "standings", "from_col": "driverId", "to_table": "drivers"},
+            {"from_table": "constructor_results", "from_col": "raceId", "to_table": "races"},
+            {"from_table": "constructor_results", "from_col": "constructorId", "to_table": "constructors"},
+            {"from_table": "constructor_standings", "from_col": "raceId", "to_table": "races"},
+            {"from_table": "constructor_standings", "from_col": "constructorId", "to_table": "constructors"},
+            {"from_table": "qualifying", "from_col": "raceId", "to_table": "races"},
+            {"from_table": "qualifying", "from_col": "driverId", "to_table": "drivers"},
+            {"from_table": "qualifying", "from_col": "constructorId", "to_table": "constructors"}
+          ],
+          "num_fk_edges": 13,
+          "self_loops": [],
+          "parallel_edges": [],
+          "basal_nodes": ["results", "standings", "constructor_results", "constructor_standings", "qualifying"],
+          "sink_nodes": ["circuits"],
+          "max_depth": 3,
+          "topology": "perfect_3level_hierarchy"
+        },
+        "rel-stack": {
+          "num_tables": 7,
+          "tables": ["users", "posts", "comments", "badges", "postLinks", "postHistory", "votes"],
+          "fk_edges": [
+            {"from_table": "posts", "from_col": "OwnerUserId", "to_table": "users"},
+            {"from_table": "posts", "from_col": "ParentId", "to_table": "posts", "note": "SELF-LOOP"},
+            {"from_table": "comments", "from_col": "UserId", "to_table": "users"},
+            {"from_table": "comments", "from_col": "PostId", "to_table": "posts"},
+            {"from_table": "badges", "from_col": "UserId", "to_table": "users"},
+            {"from_table": "postLinks", "from_col": "PostId", "to_table": "posts"},
+            {"from_table": "postLinks", "from_col": "RelatedPostId", "to_table": "posts"},
+            {"from_table": "postHistory", "from_col": "PostId", "to_table": "posts"},
+            {"from_table": "postHistory", "from_col": "UserId", "to_table": "users"},
+            {"from_table": "votes", "from_col": "PostId", "to_table": "posts"},
+            {"from_table": "votes", "from_col": "UserId", "to_table": "users"}
+          ],
+          "num_fk_edges": 11,
+          "num_unique_directed_pairs": 10,
+          "self_loops": [{"table": "posts", "col": "ParentId"}],
+          "parallel_edges": [{"from": "postLinks", "to": "posts", "count": 2}],
+          "basal_nodes": ["comments", "badges", "postLinks", "postHistory", "votes"],
+          "sink_nodes": ["users"],
+          "max_depth": 3,
+          "topology": "two_hub_with_self_loop"
+        },
+        "rel-avito": {
+          "num_tables": 8,
+          "tables": ["UserInfo", "AdsInfo", "Location", "Category", "SearchInfo", "PhoneRequestsStream", "SearchStream", "VisitStream"],
+          "fk_edges": [
+            {"from_table": "AdsInfo", "from_col": "LocationID", "to_table": "Location"},
+            {"from_table": "AdsInfo", "from_col": "CategoryID", "to_table": "Category"},
+            {"from_table": "SearchInfo", "from_col": "UserID", "to_table": "UserInfo"},
+            {"from_table": "SearchInfo", "from_col": "LocationID", "to_table": "Location"},
+            {"from_table": "SearchInfo", "from_col": "CategoryID", "to_table": "Category"},
+            {"from_table": "PhoneRequestsStream", "from_col": "UserID", "to_table": "UserInfo"},
+            {"from_table": "PhoneRequestsStream", "from_col": "AdID", "to_table": "AdsInfo"},
+            {"from_table": "SearchStream", "from_col": "SearchID", "to_table": "SearchInfo"},
+            {"from_table": "SearchStream", "from_col": "AdID", "to_table": "AdsInfo"},
+            {"from_table": "VisitStream", "from_col": "UserID", "to_table": "UserInfo"},
+            {"from_table": "VisitStream", "from_col": "AdID", "to_table": "AdsInfo"}
+          ],
+          "num_fk_edges": 11,
+          "self_loops": [],
+          "parallel_edges": [],
+          "basal_nodes": ["PhoneRequestsStream", "SearchStream", "VisitStream"],
+          "sink_nodes": ["UserInfo", "Location", "Category"],
+          "max_depth": 3,
+          "topology": "multi_path_3_level"
+        },
+        "rel-trial": {
+          "num_tables": 15,
+          "tables": ["studies", "outcomes", "outcome_analyses", "drop_withdrawals", "reported_event_totals", "designs", "eligibilities", "interventions", "conditions", "facilities", "sponsors", "interventions_studies", "conditions_studies", "sponsors_studies", "facilities_studies"],
+          "fk_edges": [
+            {"from_table": "outcomes", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "outcome_analyses", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "outcome_analyses", "from_col": "outcome_id", "to_table": "outcomes"},
+            {"from_table": "drop_withdrawals", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "reported_event_totals", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "designs", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "eligibilities", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "interventions_studies", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "interventions_studies", "from_col": "intervention_id", "to_table": "interventions"},
+            {"from_table": "conditions_studies", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "conditions_studies", "from_col": "condition_id", "to_table": "conditions"},
+            {"from_table": "sponsors_studies", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "sponsors_studies", "from_col": "sponsor_id", "to_table": "sponsors"},
+            {"from_table": "facilities_studies", "from_col": "nct_id", "to_table": "studies"},
+            {"from_table": "facilities_studies", "from_col": "facility_id", "to_table": "facilities"}
+          ],
+          "num_fk_edges": 15,
+          "self_loops": [],
+          "parallel_edges": [],
+          "basal_nodes": ["outcome_analyses", "drop_withdrawals", "reported_event_totals", "designs", "eligibilities", "interventions_studies", "conditions_studies", "sponsors_studies", "facilities_studies"],
+          "sink_nodes": ["studies", "interventions", "conditions", "facilities", "sponsors"],
+          "max_depth": 3,
+          "topology": "star_centered_on_studies_with_outcome_shortcut"
+        }
+      },
+
+      "v2_databases": {
+        "rel-arxiv": {
+          "num_tables": 6,
+          "tables": ["papers", "categories", "citations", "paperCategories", "authors", "paperAuthors"],
+          "fk_edges": [
+            {"from_table": "citations", "from_col": "Paper_ID", "to_table": "papers"},
+            {"from_table": "citations", "from_col": "References_Paper_ID", "to_table": "papers"},
+            {"from_table": "paperCategories", "from_col": "Paper_ID", "to_table": "papers"},
+            {"from_table": "paperCategories", "from_col": "Category_ID", "to_table": "categories"},
+            {"from_table": "paperAuthors", "from_col": "Paper_ID", "to_table": "papers"},
+            {"from_table": "paperAuthors", "from_col": "Author_ID", "to_table": "authors"}
+          ],
+          "num_fk_edges": 6,
+          "num_unique_directed_pairs": 5,
+          "self_loops": [],
+          "parallel_edges": [{"from": "citations", "to": "papers", "count": 2}],
+          "basal_nodes": ["citations", "paperCategories", "paperAuthors"],
+          "sink_nodes": ["papers", "categories", "authors"],
+          "max_depth": 2,
+          "topology": "star_centered_on_papers"
+        },
+        "rel-salt": {
+          "num_tables": 4,
+          "tables": ["salesdocumentitem", "salesdocument", "customer", "address"],
+          "fk_edges": [
+            {"from_table": "salesdocumentitem", "from_col": "SALESDOCUMENT", "to_table": "salesdocument"},
+            {"from_table": "salesdocumentitem", "from_col": "SOLDTOPARTY", "to_table": "customer"},
+            {"from_table": "salesdocumentitem", "from_col": "SHIPTOPARTY", "to_table": "customer"},
+            {"from_table": "salesdocumentitem", "from_col": "BILLTOPARTY", "to_table": "customer"},
+            {"from_table": "salesdocumentitem", "from_col": "PAYERPARTY", "to_table": "customer"},
+            {"from_table": "customer", "from_col": "ADDRESSID", "to_table": "address"}
+          ],
+          "num_fk_edges": 6,
+          "num_unique_directed_pairs": 3,
+          "self_loops": [],
+          "parallel_edges": [{"from": "salesdocumentitem", "to": "customer", "count": 4}],
+          "basal_nodes": ["salesdocumentitem"],
+          "sink_nodes": ["salesdocument", "address"],
+          "max_depth": 3,
+          "topology": "chain_with_branch"
+        },
+        "rel-ratebeer": {
+          "num_tables": 13,
+          "tables": ["beers", "brewers", "beer_styles", "countries", "users", "beer_ratings", "availability", "beer_upcs", "favorites", "places", "place_ratings", "place_types", "states"],
+          "fk_edges": [
+            {"from_table": "beers", "from_col": "brewer_id", "to_table": "brewers"},
+            {"from_table": "beers", "from_col": "style_id", "to_table": "beer_styles"},
+            {"from_table": "brewers", "from_col": "country_id", "to_table": "countries"},
+            {"from_table": "brewers", "from_col": "state_id", "to_table": "states"},
+            {"from_table": "brewers", "from_col": "type_id", "to_table": "place_types"},
+            {"from_table": "beer_ratings", "from_col": "user_id", "to_table": "users"},
+            {"from_table": "beer_ratings", "from_col": "beer_id", "to_table": "beers"},
+            {"from_table": "beer_ratings", "from_col": "availability_id", "to_table": "availability"},
+            {"from_table": "availability", "from_col": "beer_id", "to_table": "beers"},
+            {"from_table": "availability", "from_col": "place_id", "to_table": "places"},
+            {"from_table": "availability", "from_col": "country_id", "to_table": "countries"},
+            {"from_table": "availability", "from_col": "user_id", "to_table": "users"},
+            {"from_table": "beer_upcs", "from_col": "beer_id", "to_table": "beers"},
+            {"from_table": "favorites", "from_col": "user_id", "to_table": "users"},
+            {"from_table": "favorites", "from_col": "beer_id", "to_table": "beers"},
+            {"from_table": "places", "from_col": "state_id", "to_table": "states"},
+            {"from_table": "places", "from_col": "type_id", "to_table": "place_types"},
+            {"from_table": "places", "from_col": "country_id", "to_table": "countries"},
+            {"from_table": "place_ratings", "from_col": "place_id", "to_table": "places"},
+            {"from_table": "place_ratings", "from_col": "user_id", "to_table": "users"},
+            {"from_table": "states", "from_col": "country_id", "to_table": "countries"}
+          ],
+          "num_fk_edges": 21,
+          "self_loops": [],
+          "parallel_edges": [],
+          "basal_nodes": ["beer_ratings", "beer_upcs", "favorites", "place_ratings"],
+          "sink_nodes": ["beer_styles", "countries", "users", "place_types"],
+          "max_depth": 5,
+          "topology": "complex_multi_path_hierarchical"
+        },
+        "rel-mimic": {
+          "num_tables": 6,
+          "tables": ["patients", "admissions", "icustays", "procedureevents", "d_items", "chartevents"],
+          "fk_edges": [
+            {"from_table": "admissions", "from_col": "subject_id", "to_table": "patients"},
+            {"from_table": "icustays", "from_col": "hadm_id", "to_table": "admissions"},
+            {"from_table": "icustays", "from_col": "subject_id", "to_table": "patients"},
+            {"from_table": "procedureevents", "from_col": "hadm_id", "to_table": "admissions"},
+            {"from_table": "procedureevents", "from_col": "itemid", "to_table": "d_items"},
+            {"from_table": "procedureevents", "from_col": "stay_id", "to_table": "icustays"},
+            {"from_table": "procedureevents", "from_col": "subject_id", "to_table": "patients"},
+            {"from_table": "chartevents", "from_col": "hadm_id", "to_table": "admissions"},
+            {"from_table": "chartevents", "from_col": "itemid", "to_table": "d_items"},
+            {"from_table": "chartevents", "from_col": "stay_id", "to_table": "icustays"},
+            {"from_table": "chartevents", "from_col": "subject_id", "to_table": "patients"}
+          ],
+          "num_fk_edges": 11,
+          "self_loops": [],
+          "parallel_edges": [],
+          "basal_nodes": ["procedureevents", "chartevents"],
+          "sink_nodes": ["patients", "d_items"],
+          "max_depth": 4,
+          "topology": "hierarchical_chain_with_shortcuts"
+        }
+      }
+    },
+
+    "part_b_performance_data": {
+      "v1_entity_classification_auroc": {
+        "metric": "AUROC higher is better",
+        "tasks": [
+          {"database": "rel-amazon", "task": "user-churn", "LightGBM": 52.22, "RDL_GNN": 70.42, "gap": 18.20},
+          {"database": "rel-amazon", "task": "item-churn", "LightGBM": 62.54, "RDL_GNN": 82.81, "gap": 20.27},
+          {"database": "rel-hm", "task": "user-churn", "LightGBM": 55.21, "RDL_GNN": 69.88, "gap": 14.67},
+          {"database": "rel-f1", "task": "driver-dnf", "LightGBM": 68.85, "RDL_GNN": 72.62, "gap": 3.77},
+          {"database": "rel-f1", "task": "driver-top3", "LightGBM": 73.93, "RDL_GNN": 75.54, "gap": 1.61},
+          {"database": "rel-stack", "task": "user-engagement", "LightGBM": 63.39, "RDL_GNN": 90.59, "gap": 27.20},
+          {"database": "rel-stack", "task": "user-badge", "LightGBM": 63.43, "RDL_GNN": 88.86, "gap": 25.43},
+          {"database": "rel-trial", "task": "study-outcome", "LightGBM": 70.09, "RDL_GNN": 68.60, "gap": -1.49},
+          {"database": "rel-event", "task": "user-repeat", "LightGBM": 68.04, "RDL_GNN": 76.89, "gap": 8.85},
+          {"database": "rel-event", "task": "user-ignore", "LightGBM": 79.93, "RDL_GNN": 81.62, "gap": 1.69},
+          {"database": "rel-avito", "task": "user-visits", "LightGBM": 53.05, "RDL_GNN": 66.20, "gap": 13.15},
+          {"database": "rel-avito", "task": "user-clicks", "LightGBM": 53.60, "RDL_GNN": 65.90, "gap": 12.30}
+        ]
+      },
+      "v1_entity_regression_mae": {
+        "metric": "MAE lower is better",
+        "tasks": [
+          {"database": "rel-amazon", "task": "user-ltv", "LightGBM": 16.783, "RDL_GNN": 14.313, "abs_gap": 2.470, "rel_improvement_pct": 14.7},
+          {"database": "rel-amazon", "task": "item-ltv", "LightGBM": 60.569, "RDL_GNN": 50.053, "abs_gap": 10.516, "rel_improvement_pct": 17.4},
+          {"database": "rel-hm", "task": "item-sales", "LightGBM": 0.076, "RDL_GNN": 0.056, "abs_gap": 0.020, "rel_improvement_pct": 26.3},
+          {"database": "rel-f1", "task": "driver-position", "LightGBM": 4.170, "RDL_GNN": 4.022, "abs_gap": 0.148, "rel_improvement_pct": 3.5},
+          {"database": "rel-stack", "task": "post-votes", "LightGBM": 0.068, "RDL_GNN": 0.065, "abs_gap": 0.003, "rel_improvement_pct": 4.4},
+          {"database": "rel-trial", "task": "study-adverse", "LightGBM": 44.011, "RDL_GNN": 44.473, "abs_gap": -0.462, "rel_improvement_pct": -1.0},
+          {"database": "rel-trial", "task": "site-success", "LightGBM": 0.425, "RDL_GNN": 0.400, "abs_gap": 0.025, "rel_improvement_pct": 5.9},
+          {"database": "rel-event", "task": "user-attendance", "LightGBM": 0.264, "RDL_GNN": 0.258, "abs_gap": 0.006, "rel_improvement_pct": 2.3},
+          {"database": "rel-avito", "task": "ad-ctr", "LightGBM": 0.041, "RDL_GNN": 0.041, "abs_gap": 0.000, "rel_improvement_pct": 0.0}
+        ]
+      },
+      "v2_autocomplete_binary_classification_auroc": {
+        "tasks": [
+          {"database": "rel-avito", "task": "searchinfo-isuserloggedon", "LightGBM": 59.09, "GNN": 82.57, "gap": 23.48},
+          {"database": "rel-avito", "task": "searchstream-click", "LightGBM": 68.33, "GNN": 55.92, "gap": -12.41},
+          {"database": "rel-event", "task": "event_interest-interested", "LightGBM": 51.25, "GNN": 54.16, "gap": 2.91},
+          {"database": "rel-event", "task": "event_interest-not_interested", "LightGBM": 52.88, "GNN": 60.40, "gap": 7.52},
+          {"database": "rel-trial", "task": "eligibilities-adult", "LightGBM": 58.10, "GNN": 94.91, "gap": 36.81},
+          {"database": "rel-trial", "task": "eligibilities-child", "LightGBM": 59.78, "GNN": 87.25, "gap": 27.47},
+          {"database": "rel-trial", "task": "studies-has_dmc", "LightGBM": 76.47, "GNN": 78.21, "gap": 1.74}
+        ]
+      },
+      "v2_autocomplete_multiclass_accuracy": {
+        "tasks": [
+          {"database": "rel-salt", "task": "item-incoterms", "LightGBM": 66.43, "GNN": 80.23, "gap": 13.80},
+          {"database": "rel-salt", "task": "item-plant", "LightGBM": 60.97, "GNN": 99.70, "gap": 38.73},
+          {"database": "rel-salt", "task": "item-shippoint", "LightGBM": 4.72, "GNN": 98.54, "gap": 93.82},
+          {"database": "rel-salt", "task": "sales-group", "LightGBM": 0.70, "GNN": 18.43, "gap": 17.73},
+          {"database": "rel-stack", "task": "badges-class", "LightGBM": 1.93, "GNN": 79.97, "gap": 78.04}
+        ]
+      },
+      "v2_autocomplete_regression_r2": {
+        "tasks": [
+          {"database": "rel-amazon", "task": "review-rating", "LightGBM": -0.341, "GNN": -0.331, "gap": 0.010},
+          {"database": "rel-hm", "task": "transactions-price", "LightGBM": -0.160, "GNN": 0.736, "gap": 0.896},
+          {"database": "rel-ratebeer", "task": "beer_ratings-total_score", "LightGBM": -0.014, "GNN": 0.394, "gap": 0.408},
+          {"database": "rel-f1", "task": "results-position", "LightGBM": -2.437, "GNN": 0.394, "gap": 2.831}
+        ]
+      },
+      "v2_entity_classification": {
+        "tasks": [
+          {"database": "rel-arxiv", "task": "paper-citation", "LightGBM": 71.21, "GNN": 82.50, "gap": 11.29},
+          {"database": "rel-ratebeer", "task": "beer-churn", "LightGBM": 76.21, "GNN": 78.67, "gap": 2.46},
+          {"database": "rel-ratebeer", "task": "user-churn", "LightGBM": 83.92, "GNN": 94.27, "gap": 10.35},
+          {"database": "rel-arxiv", "task": "author-category", "LightGBM": 2.01, "GNN": 50.74, "gap": 48.73}
+        ]
+      },
+      "v2_entity_regression_r2": {
+        "tasks": [
+          {"database": "rel-arxiv", "task": "author-publication", "LightGBM": -0.210, "GNN": 0.249, "gap": 0.459},
+          {"database": "rel-hm", "task": "item-sales", "LightGBM": -0.017, "GNN": 0.215, "gap": 0.232},
+          {"database": "rel-ratebeer", "task": "user-count", "LightGBM": -0.170, "GNN": 0.625, "gap": 0.795}
+        ]
+      },
+      "v2_recommendation_map": {
+        "tasks": [
+          {"database": "rel-arxiv", "task": "paper-cocitation", "LightGBM": 11.01, "IDGNN_4hop": 35.39, "best_gnn_gap_vs_lgbm": 24.38},
+          {"database": "rel-f1", "task": "driver-circuit-compete", "LightGBM": 57.77, "IDGNN_4hop": 76.18, "best_gnn_gap_vs_lgbm": 18.41}
+        ]
+      }
+    },
+
+    "part_d_trophic_computations": {
+      "computed_trophic_levels": {
+        "rel-amazon": {"levels": {"review": 1.0, "product": 2.0, "customer": 2.0}, "q": 0.0},
+        "rel-hm": {"levels": {"transactions": 1.0, "article": 2.0, "customer": 2.0}, "q": 0.0},
+        "rel-f1": {"levels": {"results": 1.0, "standings": 1.0, "constructor_results": 1.0, "constructor_standings": 1.0, "qualifying": 1.0, "races": 2.0, "drivers": 2.0, "constructors": 2.0, "circuits": 3.0}, "q": 0.0},
+        "rel-arxiv": {"levels": {"citations": 1.0, "paperCategories": 1.0, "paperAuthors": 1.0, "papers": 2.0, "categories": 2.0, "authors": 2.0}, "q": 0.0},
+        "rel-salt": {"levels": {"salesdocumentitem": 1.0, "salesdocument": 2.0, "customer": 2.0, "address": 3.0}, "q": 0.0},
+        "rel-trial": {"levels": {"outcome_analyses": 1.0, "drop_withdrawals": 1.0, "reported_event_totals": 1.0, "designs": 1.0, "eligibilities": 1.0, "interventions_studies": 1.0, "conditions_studies": 1.0, "sponsors_studies": 1.0, "facilities_studies": 1.0, "outcomes": 2.0, "interventions": 2.0, "conditions": 2.0, "facilities": 2.0, "sponsors": 2.0, "studies": 2.1}, "q": 0.245},
+        "rel-avito": {"levels": {"PhoneRequestsStream": 1.0, "SearchStream": 1.0, "VisitStream": 1.0, "AdsInfo": 2.0, "SearchInfo": 2.0, "UserInfo": 2.333, "Location": 3.0, "Category": 3.0}, "q": 0.247},
+        "rel-stack": {"levels_excl_selfloop": {"comments": 1.0, "badges": 1.0, "postLinks": 1.0, "postHistory": 1.0, "votes": 1.0, "posts": 2.0, "users": 2.2}, "q_cannibalism_false": 0.298, "q_cannibalism_true_std": 0.412},
+        "rel-event": {"levels": {"event_attendees": 1.0, "event_interest": 1.0, "user_friends": 1.0, "events": 2.0, "users": 2.25}, "q": 0.354},
+        "rel-mimic": {"levels": {"procedureevents": 1.0, "chartevents": 1.0, "d_items": 2.0, "icustays": 2.0, "admissions": 2.333, "patients": 2.583}, "q": 0.435},
+        "rel-ratebeer": {"levels": {"beer_ratings": 1.0, "beer_upcs": 1.0, "favorites": 1.0, "place_ratings": 1.0, "availability": 2.0, "beers": 2.25, "places": 2.5, "users": 2.25, "brewers": 3.25, "beer_styles": 3.25, "states": 3.875, "place_types": 3.875, "countries": 3.906}, "q": 0.468}
+      },
+      "summary_table_rows": [
+        {"database": "rel-amazon", "num_tables": 3, "num_fk_edges_simple": 2, "self_loops": 0, "max_depth": 2, "q": 0.0, "topology": "simple_star"},
+        {"database": "rel-hm", "num_tables": 3, "num_fk_edges_simple": 2, "self_loops": 0, "max_depth": 2, "q": 0.0, "topology": "simple_star"},
+        {"database": "rel-salt", "num_tables": 4, "num_fk_edges_simple": 3, "self_loops": 0, "max_depth": 3, "q": 0.0, "topology": "chain_with_branch"},
+        {"database": "rel-arxiv", "num_tables": 6, "num_fk_edges_simple": 5, "self_loops": 0, "max_depth": 2, "q": 0.0, "topology": "star"},
+        {"database": "rel-f1", "num_tables": 9, "num_fk_edges_simple": 13, "self_loops": 0, "max_depth": 3, "q": 0.0, "topology": "perfect_3level_hierarchy"},
+        {"database": "rel-trial", "num_tables": 15, "num_fk_edges_simple": 15, "self_loops": 0, "max_depth": 3, "q": 0.245, "topology": "star_with_shortcut"},
+        {"database": "rel-avito", "num_tables": 8, "num_fk_edges_simple": 11, "self_loops": 0, "max_depth": 3, "q": 0.247, "topology": "multi_path"},
+        {"database": "rel-stack", "num_tables": 7, "num_fk_edges_simple": 10, "self_loops": 1, "max_depth": 3, "q": 0.298, "topology": "two_hub_with_selfloop"},
+        {"database": "rel-event", "num_tables": 5, "num_fk_edges_simple": 6, "self_loops": 0, "max_depth": 3, "q": 0.354, "topology": "hierarchical_with_shortcuts"},
+        {"database": "rel-mimic", "num_tables": 6, "num_fk_edges_simple": 11, "self_loops": 0, "max_depth": 4, "q": 0.435, "topology": "chain_with_shortcuts"},
+        {"database": "rel-ratebeer", "num_tables": 13, "num_fk_edges_simple": 21, "self_loops": 0, "max_depth": 5, "q": 0.468, "topology": "complex_multi_path"}
+      ]
+    }
+  }
+}

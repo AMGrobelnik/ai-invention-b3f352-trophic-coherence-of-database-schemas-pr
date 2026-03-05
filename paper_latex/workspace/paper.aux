@@ -1,0 +1,96 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{Fey2023,Robinson2024}
+\citation{Robinson2024}
+\citation{Hamilton2017}
+\citation{Ke2017}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{Chen2025}
+\citation{Johnson2014}
+\citation{Fey2023}
+\citation{Robinson2024}
+\citation{Gu2026}
+\citation{Chen2025}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Summary of Contributions}{2}{subsection.1.1}\protected@file@percent }
+\citation{Alon2021}
+\citation{Topping2022}
+\citation{DiGiovanni2023a,DiGiovanni2023b}
+\citation{Zhang2021}
+\citation{Schlichtkrull2018,Wang2019,Hu2020}
+\citation{Hamilton2017}
+\citation{Johnson2014}
+\citation{JohnsonJones2017}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Background and Problem Formulation}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Relational Schema Graphs}{3}{subsection.3.1}\protected@file@percent }
+\citation{Hagberg2008}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Trophic Coherence}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces RelBench Schema Properties}}{4}{table.1}\protected@file@percent }
+\newlabel{tab:relbench-properties}{{1}{4}{RelBench Schema Properties}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Directional Interference Hypothesis}{4}{subsection.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Trophic Coherence Hypothesis: Conceptual Overview. Conceptual illustration of the trophic coherence hypothesis for relational schema graphs. \textbf  {Left}: A perfectly coherent schema ($q=0$, analogous to rel-amazon) where all foreign-key edges span exactly one trophic level. Each GNN layer cleanly handles one level transition. \textbf  {Right}: A trophically incoherent schema (high $q$) where edges span multiple levels simultaneously. The GNN must aggregate messages from tables at conflicting hierarchical distances, creating directional interference.}}{5}{figure.1}\protected@file@percent }
+\newlabel{fig:fig_1}{{1}{5}{Trophic Coherence Hypothesis: Conceptual Overview. Conceptual illustration of the trophic coherence hypothesis for relational schema graphs. \textbf {Left}: A perfectly coherent schema ($q=0$, analogous to rel-amazon) where all foreign-key edges span exactly one trophic level. Each GNN layer cleanly handles one level transition. \textbf {Right}: A trophically incoherent schema (high $q$) where edges span multiple levels simultaneously. The GNN must aggregate messages from tables at conflicting hierarchical distances, creating directional interference}{figure.1}{}}
+\citation{Hamilton2017}
+\citation{Hagberg2008}
+\citation{Robinson2024,Chen2025,Gu2026,Ke2017}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Methods}{6}{section.4}\protected@file@percent }
+\newlabel{sec:methods}{{4}{6}{Methods}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Synthetic Database Generation}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}GNN Architectures}{6}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}RelBench Correlation Analysis}{6}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments and Results}{7}{section.5}\protected@file@percent }
+\newlabel{sec:experiments}{{5}{7}{Experiments and Results}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Experiment 1: Trophic Coherence vs. GNN Learnability (Synthetic)}{7}{subsection.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces GNN AUROC vs. Trophic Incoherence q on Synthetic Databases. Test AUROC of four model architectures as a function of trophic incoherence parameter $q$ on 18 synthetic relational databases (6 $q$-levels $\times $ 3 database seeds, averaged over 3 model seeds). Error bars show $\pm 1$ standard deviation across database seeds. The linear regression line for HeteroSAGE (blue solid line, slope $= -0.0021$, $R^2 = 0.163$, $p = 0.096$) shows a marginal but non-significant negative trend. TMP (red dashed) tracks HeteroSAGE closely, with no systematic benefit at any $q$ level. SingleTableMLP (gray) near 0.57 confirms the planted cross-table signal requires multi-table access.}}{7}{figure.2}\protected@file@percent }
+\newlabel{fig:fig_2}{{2}{7}{GNN AUROC vs. Trophic Incoherence q on Synthetic Databases. Test AUROC of four model architectures as a function of trophic incoherence parameter $q$ on 18 synthetic relational databases (6 $q$-levels $\times $ 3 database seeds, averaged over 3 model seeds). Error bars show $\pm 1$ standard deviation across database seeds. The linear regression line for HeteroSAGE (blue solid line, slope $= -0.0021$, $R^2 = 0.163$, $p = 0.096$) shows a marginal but non-significant negative trend. TMP (red dashed) tracks HeteroSAGE closely, with no systematic benefit at any $q$ level. SingleTableMLP (gray) near 0.57 confirms the planted cross-table signal requires multi-table access}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Synthetic Experiments: GNN AUROC vs. q}}{8}{table.2}\protected@file@percent }
+\newlabel{tab:synthetic-results}{{2}{8}{Synthetic Experiments: GNN AUROC vs. q}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Experiment 2: RelBench Schema Metric Analysis}{8}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Schema Metric Correlations with GNN Advantage on RelBench. Spearman rank correlation of 10 representative schema metrics with mean GNN-vs-LightGBM advantage across 10 RelBench databases ($N=10$). Error bars show 95\% bootstrap confidence intervals (2,000 resamples). Trophic incoherence $q$ ($\rho = -0.187$, shown in orange) has among the weakest signal. Articulation points ($\rho = 0.623$) is the strongest raw predictor. Spectral gap achieves the highest partial correlation after controlling for schema size ($\rho _{\text  {partial}} = 0.862$, shown separately as a dashed reference line). All metrics fail to reach conventional significance at $N=10$, reflecting the fundamental power limitation of the benchmark.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:fig_3}{{3}{8}{Schema Metric Correlations with GNN Advantage on RelBench. Spearman rank correlation of 10 representative schema metrics with mean GNN-vs-LightGBM advantage across 10 RelBench databases ($N=10$). Error bars show 95\% bootstrap confidence intervals (2,000 resamples). Trophic incoherence $q$ ($\rho = -0.187$, shown in orange) has among the weakest signal. Articulation points ($\rho = 0.623$) is the strongest raw predictor. Spectral gap achieves the highest partial correlation after controlling for schema size ($\rho _{\text {partial}} = 0.862$, shown separately as a dashed reference line). All metrics fail to reach conventional significance at $N=10$, reflecting the fundamental power limitation of the benchmark}{figure.3}{}}
+\citation{Topping2022}
+\citation{DiGiovanni2023a}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Experiment 3: 2-Hop Signal with Spectral Gap Causal Test}{9}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}The Spectral Gap Lead}{9}{section.6}\protected@file@percent }
+\newlabel{sec:spectral-gap}{{6}{9}{The Spectral Gap Lead}{section.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Spectral Gap Partial Correlation: Jackknife Stability Analysis. Jackknife (leave-one-out) stability analysis for the spectral gap partial correlation with GNN advantage ($\rho _{\text  {full}} = 0.862$, shown as horizontal dashed blue line). Each bar shows the leave-one-out partial correlation when the labeled database is removed. Removing \textit  {rel-stack} collapses the correlation to $\rho = -0.143$ (highlighted in red), revealing that the full-sample result is primarily driven by this single data point (jackknife influence $= 1.004$). All other databases yield leave-one-out $\rho \geq 0.749$, suggesting a genuine signal for 9 of 10 databases that warrants validation on a larger benchmark collection.}}{10}{figure.4}\protected@file@percent }
+\newlabel{fig:fig_4}{{4}{10}{Spectral Gap Partial Correlation: Jackknife Stability Analysis. Jackknife (leave-one-out) stability analysis for the spectral gap partial correlation with GNN advantage ($\rho _{\text {full}} = 0.862$, shown as horizontal dashed blue line). Each bar shows the leave-one-out partial correlation when the labeled database is removed. Removing \textit {rel-stack} collapses the correlation to $\rho = -0.143$ (highlighted in red), revealing that the full-sample result is primarily driven by this single data point (jackknife influence $= 1.004$). All other databases yield leave-one-out $\rho \geq 0.749$, suggesting a genuine signal for 9 of 10 databases that warrants validation on a larger benchmark collection}{figure.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Meta-Analysis and Statistical Power}{11}{section.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Meta-Analysis Forest Plot: Trophic Coherence as GNN Predictor. Forest plot for the random-effects meta-analysis combining two evidence streams for the trophic coherence hypothesis. Study 1 (synthetic experiments, $N=18$) yields $r = -0.404$ (95\% CI: $[-0.711, -0.002]$, $p = 0.096$). Study 2 (RelBench observational, $N=10$) yields $\rho = -0.187$ (95\% CI: $[-0.780, +0.596]$, $p = 0.604$). The combined random-effects estimate is $r = -0.339$ (95\% CI: $[-0.647, +0.065]$, Fisher combined $p = 0.076$, $I^2 = 0\%$). The effect does not reach $\alpha = 0.05$. Zero heterogeneity ($I^2 = 0\%$) indicates both studies measure a consistent weak negative effect.}}{11}{figure.5}\protected@file@percent }
+\newlabel{fig:fig_5}{{5}{11}{Meta-Analysis Forest Plot: Trophic Coherence as GNN Predictor. Forest plot for the random-effects meta-analysis combining two evidence streams for the trophic coherence hypothesis. Study 1 (synthetic experiments, $N=18$) yields $r = -0.404$ (95\% CI: $[-0.711, -0.002]$, $p = 0.096$). Study 2 (RelBench observational, $N=10$) yields $\rho = -0.187$ (95\% CI: $[-0.780, +0.596]$, $p = 0.604$). The combined random-effects estimate is $r = -0.339$ (95\% CI: $[-0.647, +0.065]$, Fisher combined $p = 0.076$, $I^2 = 0\%$). The effect does not reach $\alpha = 0.05$. Zero heterogeneity ($I^2 = 0\%$) indicates both studies measure a consistent weak negative effect}{figure.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Discussion}{12}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Limitations}{12}{subsection.8.1}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{Alon2021}{{1}{2021}{{Alon and Yahav}}{{}}}
+\bibcite{Chen2025}{{2}{2025}{{Chen et~al.}}{{}}}
+\bibcite{DiGiovanni2023a}{{3}{2023{a}}{{Di~Giovanni et~al.}}{{Di~Giovanni, Brandsch, et~al.}}}
+\bibcite{DiGiovanni2023b}{{4}{2023{b}}{{Di~Giovanni et~al.}}{{}}}
+\bibcite{Fey2023}{{5}{2023}{{Fey et~al.}}{{}}}
+\bibcite{Gu2026}{{6}{2026}{{Gu}}{{}}}
+\bibcite{Hagberg2008}{{7}{2008}{{Hagberg et~al.}}{{Hagberg, Schult, and Swart}}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{13}{section.9}\protected@file@percent }
+\bibcite{Hamilton2017}{{8}{2017}{{Hamilton et~al.}}{{Hamilton, Ying, and Leskovec}}}
+\bibcite{Hu2020}{{9}{2020}{{Hu et~al.}}{{Hu, Dong, Wang, and Sun}}}
+\bibcite{JohnsonJones2017}{{10}{2017}{{Johnson and Jones}}{{}}}
+\bibcite{Johnson2014}{{11}{2014}{{Johnson et~al.}}{{}}}
+\bibcite{Ke2017}{{12}{2017}{{Ke et~al.}}{{Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu}}}
+\bibcite{Robinson2024}{{13}{2024}{{Robinson et~al.}}{{}}}
+\bibcite{Schlichtkrull2018}{{14}{2018}{{Schlichtkrull et~al.}}{{Schlichtkrull, Kipf, Bloem, van~den Berg, Titov, and Welling}}}
+\bibcite{Topping2022}{{15}{2022}{{Topping et~al.}}{{}}}
+\bibcite{Wang2019}{{16}{2019}{{Wang et~al.}}{{Wang, He, Cao, Liu, et~al.}}}
+\bibcite{Zhang2021}{{17}{2021}{{Zhang et~al.}}{{Zhang, Cui, et~al.}}}
+\gdef \@abspage@last{14}

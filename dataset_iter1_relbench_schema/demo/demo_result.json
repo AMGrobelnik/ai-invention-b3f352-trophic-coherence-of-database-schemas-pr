@@ -1,0 +1,13 @@
+{
+  "id": "data_id2_it1__opus",
+  "type": "code",
+  "title": "RelBench Schema Graphs: Trophic Coherence & Structural Metrics Dataset",
+  "summary": "Jupyter notebook demonstrating RelBench Schema Graphs dataset with trophic coherence metrics. Loads 3 representative databases (rel-amazon, rel-hm, rel-salt) with complete schema graphs, trophic incoherence parameters (q values), per-table trophic levels, structural metrics (tables, FK edges, cycles, join depth), and GNN-vs-LightGBM performance comparisons on 15 tasks. Includes data exploration, metric analysis, visualizations of performance gaps, and summary statistics. All 3 databases run in 25.48s with 91.5% safety margin remaining on 300s budget.",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260304_021914/3_invention_loop/iter_1/gen_art/data_id2_it1__opus",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260305_025110/4_gen_paper_repo/data_id2_it1__opus",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260305_025110/4_gen_paper_repo/data_id2_it1__opus/data_code_demo.ipynb"
+}

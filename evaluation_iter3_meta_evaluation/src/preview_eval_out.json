@@ -1,0 +1,432 @@
+{
+  "metadata": {
+    "title": "Meta-Evaluation: Final Verdict on Trophic Coherence Hypothesis",
+    "description": "Definitive meta-evaluation synthesizing synthetic GNN training results (54 runs, q=0-10.1, r=-0.40) and RelBench multi-metric correlation (10 databases, 53 tasks, rho=-0.19). Random-effects meta-analy...",
+    "verdict": {
+      "verdict": "partially_supported",
+      "criteria": {
+        "combined_r": -0.3387,
+        "combined_r_threshold": 0.3,
+        "fisher_p": 0.076,
+        "fisher_p_threshold": 0.05,
+        "I_squared": 0
+      },
+      "claim_summary": {
+        "partially_supported": 2,
+        "refuted": 2,
+        "not_supported": 1
+      },
+      "interpretation": "Overall verdict: PARTIALLY_SUPPORTED. Combined effect size r=-0.339 with Fisher p=0.076. The trophic coherence hypothesis receives weak support from the available evidence. The synthetic experiment sh..."
+    },
+    "meta_analysis": {
+      "study1_synthetic": {
+        "r": -0.4042,
+        "p_twosided": 0.09623,
+        "p_onesided": 0.048115,
+        "n": 18,
+        "fisher_z": -0.4286589921519832,
+        "se": 0.2581988897471611
+      },
+      "study2_relbench": {
+        "rho": -0.1874873733122184,
+        "p_twosided": 0.6039864983022589,
+        "p_onesided": 0.30199324915112946,
+        "n": 10,
+        "fisher_z": -0.18973172411504038,
+        "se": 0.3779644730092272
+      },
+      "random_effects": {
+        "combined_r": -0.3387118100899572,
+        "ci_low": -0.6472259571803046,
+        "ci_high": 0.06514433625999459,
+        "combined_z": -0.3526366795947741,
+        "se": 0.2132007163556104,
+        "z_test": -1.654012639463134,
+        "p_value": 0.09812494461160298
+      },
+      "heterogeneity": {
+        "Q": 0.27245705173716817,
+        "Q_df": 1,
+        "Q_p": 0.6016883033478999,
+        "I_squared": 0,
+        "tau_squared": 0
+      },
+      "fisher_combined": {
+        "chi2_statistic": 8.463023831670196,
+        "df": 4,
+        "p_value": 0.07601598785628791,
+        "p1_onesided": 0.048115,
+        "p2_onesided": 0.30199324915112946
+      }
+    },
+    "power_analysis": {
+      "relbench_n10": {
+        "n": 10,
+        "min_detectable_rho": 0.785,
+        "power_to_detect_r04": 0.201,
+        "power_to_detect_r019": 0.072
+      },
+      "synthetic_n18": {
+        "n": 18,
+        "min_detectable_r": 0.619,
+        "power_to_detect_r04": 0.375
+      },
+      "required_n": {
+        "to_detect_r04_at_80pct": 47,
+        "to_detect_r03_at_80pct": 85,
+        "to_detect_r02_at_80pct": 194
+      }
+    },
+    "spectral_gap_jackknife": {
+      "full_sample": {
+        "partial_rho": 0.8615,
+        "p_value": 0.027461
+      },
+      "jackknife": {
+        "leave_one_out_rhos": {
+          "rel-amazon": 0.8571,
+          "rel-hm": 0.8046,
+          "rel-salt": 0.8149,
+          "rel-event": 0.9242,
+          "rel-arxiv": 0.9725,
+          "rel-stack": -0.1428,
+          "rel-avito": 0.8291,
+          "rel-f1": 0.9522,
+          "rel-ratebeer": 0.7494,
+          "rel-trial": 0.9236
+        },
+        "leave_one_out_ps": {
+          "rel-amazon": 0.063413,
+          "rel-hm": 0.100555,
+          "rel-salt": 0.092882,
+          "rel-event": 0.024756,
+          "rel-arxiv": 0.005444,
+          "rel-stack": 0.818776,
+          "rel-avito": 0.082605,
+          "rel-f1": 0.012449,
+          "rel-ratebeer": 0.144759,
+          "rel-trial": 0.025049
+        },
+        "influence": {
+          "rel-amazon": 0.0043,
+          "rel-hm": 0.0568,
+          "rel-salt": 0.0465,
+          "rel-event": -0.0628,
+          "rel-arxiv": -0.1111,
+          "rel-stack": 1.0043,
+          "rel-avito": 0.0324,
+          "rel-f1": -0.0908,
+          "rel-ratebeer": 0.112,
+          "rel-trial": -0.0622
+        },
+        "mean_loo_rho": 0.7685,
+        "std_loo_rho": 0.3114,
+        "min_loo_rho": -0.1428,
+        "max_loo_rho": 0.9725,
+        "most_influential_db": "rel-stack",
+        "most_influential_change": 1.0043,
+        "is_stable": false
+      }
+    },
+    "spectral_gap_vs_q": {
+      "spearman_rho": 0.3095,
+      "p_value": 0.3842,
+      "interpretation": "independent",
+      "q_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "spectral_gap_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "db_names": [
+        "rel-amazon",
+        "rel-hm",
+        "rel-salt"
+      ]
+    },
+    "metric_ranking": {
+      "ranking": [
+        {
+          "rank": 1,
+          "metric": "spectral_gap",
+          "composite_score": 0.9167,
+          "raw_rho": 0.4062,
+          "partial_rho": 0.8615,
+          "task_rho": 0.3035,
+          "boot_stability": 4.7599
+        },
+        {
+          "rank": 2,
+          "metric": "num_simple_cycles",
+          "composite_score": 0.8611,
+          "raw_rho": 0.4062,
+          "partial_rho": 0.4062,
+          "task_rho": 0.3035,
+          "boot_stability": 4.7599
+        },
+        {
+          "rank": 3,
+          "metric": "num_articulation_points",
+          "composite_score": 0.7722,
+          "raw_rho": 0.6228,
+          "partial_rho": 0.4558,
+          "task_rho": 0.092,
+          "boot_stability": 0.6303
+        }
+      ],
+      "top_10": [
+        "spectral_gap",
+        "num_simple_cycles",
+        "num_articulation_points"
+      ],
+      "weights": {
+        "raw_rho": 0.3,
+        "partial_rho": 0.4,
+        "task_rho": 0.2,
+        "boot_stability": 0.1
+      }
+    },
+    "identical_metrics": {
+      "metrics_checked": [
+        "spectral_gap",
+        "spectral_radius",
+        "num_simple_cycles"
+      ],
+      "pairwise_rank_correlations": {
+        "spectral_gap_vs_spectral_radius": {
+          "spearman_rho": 1.0,
+          "p_value": 0.0,
+          "identical_ranks": true
+        },
+        "spectral_gap_vs_num_simple_cycles": {
+          "spearman_rho": 1.0,
+          "p_value": 0.0,
+          "identical_ranks": true
+        },
+        "spectral_radius_vs_num_simple_cycles": {
+          "spearman_rho": 1.0,
+          "p_value": 0.0,
+          "identical_ranks": true
+        }
+      },
+      "values_identical": {
+        "spectral_gap_vs_spectral_radius": true,
+        "spectral_gap_vs_num_simple_cycles": true,
+        "spectral_radius_vs_num_simple_cycles": true
+      },
+      "raw_values": {
+        "spectral_gap": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spectral_radius": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "num_simple_cycles": [
+          0,
+          0,
+          0
+        ]
+      },
+      "all_identical_ranks": true,
+      "interpretation": "These three metrics contain redundant ordinal information across the 10 databases. They should be treated as a single predictor, not three independent ones."
+    },
+    "claim_verdicts": {
+      "a_q_predicts_gnn": {
+        "claim": "Trophic incoherence q is a strong predictor of GNN performance",
+        "verdict": "partially_supported",
+        "evidence": {
+          "synthetic_r": -0.4042,
+          "synthetic_p": 0.09623,
+          "relbench_rho": -0.1874873733122184,
+          "relbench_p": 0.6039864983022589,
+          "combined_r": -0.3387118100899572,
+          "combined_p": 0.09812494461160298
+        },
+        "reasoning": "Synthetic experiment shows weak-moderate negative correlation (r=-0.404, p=0.096), but RelBench observational data shows much weaker effect (rho=-0.187, p=0.604). Combined effect r=-0.339 is small. q ..."
+      },
+      "b_hierarchical_message_passing": {
+        "claim": "Hierarchical (trophic) message passing benefits high-q schemas",
+        "verdict": "refuted",
+        "evidence": {
+          "tmp_benefit_vs_q_r": 0.2503,
+          "tmp_benefit_vs_q_p": 0.316402,
+          "h2_supported": false,
+          "h2_evidence": "Mean TMP-GNN gap for high-q (q>6): 0.0014. Correlation of TMP benefit with q: r=0.250 (p=0.3164)."
+        },
+        "reasoning": "TMP benefit shows no significant correlation with q (r=0.250, p=0.316). Mean TMP-GNN gap is negligible (~±0.005 AUROC). Trophic-aware message passing does not improve over standard HeteroSAGE."
+      },
+      "c_directional_interference": {
+        "claim": "Directional interference in message passing increases with trophic incoherence q",
+        "verdict": "partially_supported",
+        "evidence": {
+          "gnn_gap_vs_q_r": -0.3401,
+          "gnn_gap_vs_q_p": 0.167314,
+          "fisher_ratio_vs_q_r": -0.3709,
+          "fisher_ratio_vs_q_p": 0.129687,
+          "convergence_vs_q_r": -0.3701
+        },
+        "reasoning": "Fisher ratio (feature discrimination) decreases with q (r=-0.371), and GNN advantage over baseline decreases (r=-0.340). These are consistent with interference, but effects are not statistically signi..."
+      },
+      "d_tmp_intervention": {
+        "claim": "Trophic message passing (TMP) is an effective architectural intervention",
+        "verdict": "refuted",
+        "evidence": {
+          "tmp_vs_gnn_mean_gap": 0.0007,
+          "h2_supported": false,
+          "tmp_convergence_note": "TMP converges faster (mean 10.2 epochs vs 13.7 for HeteroSAGE) but achieves similar final AUROC."
+        },
+        "reasoning": "TMP provides negligible improvement over HeteroSAGE (~0.001 AUROC). The aligned/opposing edge classification appears to add no value, likely because the shared-parameter SAGEConv layers don't sufficie..."
+      },
+      "e_q_predicts_benchmark_difficulty": {
+        "claim": "Trophic incoherence q predicts benchmark difficulty across real-world databases",
+        "verdict": "not_supported",
+        "evidence": {
+          "relbench_rho": -0.1874873733122184,
+          "relbench_p": 0.6039864983022589,
+          "min_detectable_rho": 0.785,
+          "relbench_q_range": [
+            0.0,
+            0.47
+          ],
+          "synthetic_q_range": [
+            0.0,
+            10.1
+          ]
+        },
+        "reasoning": "RelBench shows no significant correlation (rho=-0.187, p=0.604). However, N=10 can only detect |rho| > 0.785. Additionally, real databases have extremely narrow q range [0, 0.47] vs synthetic [0, 10.1..."
+      }
+    },
+    "figures": [
+      "/ai-inventor/aii_pipeline/runs/run__20260304_021914/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/figures/fig1_forest_plot.png",
+      "/ai-inventor/aii_pipeline/runs/run__20260304_021914/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/figures/fig2_metric_heatmap.png",
+      "/ai-inventor/aii_pipeline/runs/run__20260304_021914/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/figures/fig3_spectral_gap_diagnostics.png"
+    ]
+  },
+  "metrics_agg": {
+    "verdict_code": 0.5,
+    "combined_r": -0.3387,
+    "combined_r_ci_low": -0.6472,
+    "combined_r_ci_high": 0.0651,
+    "fisher_combined_p": 0.076,
+    "fisher_chi2": 8.463,
+    "I_squared": 0,
+    "tau_squared": 0,
+    "Q_statistic": 0.2725,
+    "min_detectable_rho_n10": 0.785,
+    "min_detectable_r_n18": 0.619,
+    "required_n_for_r04": 47,
+    "required_n_for_r02": 194,
+    "spectral_gap_partial_rho": 0.8615,
+    "spectral_gap_jackknife_mean": 0.7685,
+    "spectral_gap_jackknife_std": 0.3114,
+    "spectral_gap_jackknife_stable": 0,
+    "spectral_gap_vs_q_rho": 0.3095,
+    "spectral_gap_vs_q_p": 0.3842,
+    "top_metric_composite": 0.9167,
+    "identical_metrics_detected": 1,
+    "claims_supported": 0,
+    "claims_partial": 2,
+    "claims_refuted": 2,
+    "claims_not_supported": 1,
+    "synthetic_pearson_r": -0.4042,
+    "synthetic_p_value": 0.0962,
+    "relbench_spearman_rho": -0.1875,
+    "relbench_p_value": 0.604,
+    "power_n10_to_detect_r04": 0.201
+  },
+  "datasets": [
+    {
+      "dataset": "synthetic_trophic_coherence_experiment",
+      "examples": [
+        {
+          "input": "{\"database\": \"synthetic_q0.00_seed1\", \"q\": 0.0, \"seed\": 1}",
+          "output": "{\"mean_gnn_auroc\": 0.8439, \"mean_multi_auroc\": 0.8441, \"mean_tmp_auroc\": 0.8402, \"gnn_advantage\": 0.2345}",
+          "predict_gnn_trend": "neutral",
+          "predict_q_effect": "0.878",
+          "eval_gnn_auroc": 0.8439,
+          "eval_tmp_auroc": 0.8402,
+          "eval_gnn_advantage": 0.2345,
+          "eval_tmp_benefit": -0.0037,
+          "metadata_q": 0.0,
+          "metadata_seed": 1
+        },
+        {
+          "input": "{\"database\": \"synthetic_q0.00_seed2\", \"q\": 0.0, \"seed\": 2}",
+          "output": "{\"mean_gnn_auroc\": 0.8876, \"mean_multi_auroc\": 0.8847, \"mean_tmp_auroc\": 0.8877, \"gnn_advantage\": 0.3527}",
+          "predict_gnn_trend": "neutral",
+          "predict_q_effect": "0.878",
+          "eval_gnn_auroc": 0.8876,
+          "eval_tmp_auroc": 0.8877,
+          "eval_gnn_advantage": 0.3527,
+          "eval_tmp_benefit": 0.0,
+          "metadata_q": 0.0,
+          "metadata_seed": 2
+        },
+        {
+          "input": "{\"database\": \"synthetic_q0.00_seed3\", \"q\": 0.0, \"seed\": 3}",
+          "output": "{\"mean_gnn_auroc\": 0.8697, \"mean_multi_auroc\": 0.8695, \"mean_tmp_auroc\": 0.8754, \"gnn_advantage\": 0.3162}",
+          "predict_gnn_trend": "neutral",
+          "predict_q_effect": "0.878",
+          "eval_gnn_auroc": 0.8697,
+          "eval_tmp_auroc": 0.8754,
+          "eval_gnn_advantage": 0.3162,
+          "eval_tmp_benefit": 0.0057,
+          "metadata_q": 0.0,
+          "metadata_seed": 3
+        }
+      ]
+    },
+    {
+      "dataset": "relbench_schema_analysis",
+      "examples": [
+        {
+          "input": "rel-amazon",
+          "output": "{\"schema_metrics\": {\"q\": 0.0, \"F0\": 2.465190328815662e-32, \"num_tables\": 3, \"num_fk_edges\": 2, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.3333333333333333, \"num_articulation_points\": 1, \"num_bridges...",
+          "predict_q_effect": "none",
+          "predict_hypothesis_verdict": "not_supported",
+          "eval_q": 0.0,
+          "eval_avg_raw_gap": 7.755,
+          "eval_win_rate": 1.0,
+          "eval_spectral_gap": 0.0,
+          "eval_num_tables": 3,
+          "eval_num_fk_edges": 2,
+          "metadata_database": "rel-amazon"
+        },
+        {
+          "input": "rel-hm",
+          "output": "{\"schema_metrics\": {\"q\": 0.0, \"F0\": 2.465190328815662e-32, \"num_tables\": 3, \"num_fk_edges\": 2, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.3333333333333333, \"num_articulation_points\": 1, \"num_bridges...",
+          "predict_q_effect": "none",
+          "predict_hypothesis_verdict": "not_supported",
+          "eval_q": 0.0,
+          "eval_avg_raw_gap": 0.564,
+          "eval_win_rate": 1.0,
+          "eval_spectral_gap": 0.0,
+          "eval_num_tables": 3,
+          "eval_num_fk_edges": 2,
+          "metadata_database": "rel-hm"
+        },
+        {
+          "input": "rel-salt",
+          "output": "{\"schema_metrics\": {\"q\": 0.0, \"F0\": 6.36840834944046e-31, \"num_tables\": 4, \"num_fk_edges\": 3, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.25, \"num_articulation_points\": 2, \"num_bridges\": 3, \"avg_path...",
+          "predict_q_effect": "none",
+          "predict_hypothesis_verdict": "not_supported",
+          "eval_q": 0.0,
+          "eval_avg_raw_gap": 35.9925,
+          "eval_win_rate": 1.0,
+          "eval_spectral_gap": 0.0,
+          "eval_num_tables": 4,
+          "eval_num_fk_edges": 3,
+          "metadata_database": "rel-salt"
+        }
+      ]
+    }
+  ]
+}

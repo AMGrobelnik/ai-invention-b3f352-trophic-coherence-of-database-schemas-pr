@@ -1,0 +1,240 @@
+{
+  "exp1": {
+    "metadata": {
+      "analysis": {
+        "num_databases": 18,
+        "per_run_results": [
+          {
+            "db": "syn_q0.0_s1",
+            "q": 0.0,
+            "mean_gnn_auroc": 0.85
+          },
+          {
+            "db": "syn_q0.0_s2",
+            "q": 0.0,
+            "mean_gnn_auroc": 0.84
+          },
+          {
+            "db": "syn_q0.5_s1",
+            "q": 0.5,
+            "mean_gnn_auroc": 0.83
+          },
+          {
+            "db": "syn_q0.5_s2",
+            "q": 0.5,
+            "mean_gnn_auroc": 0.82
+          },
+          {
+            "db": "syn_q1.0_s1",
+            "q": 1.0,
+            "mean_gnn_auroc": 0.8099999999999999
+          },
+          {
+            "db": "syn_q1.0_s2",
+            "q": 1.0,
+            "mean_gnn_auroc": 0.7999999999999999
+          },
+          {
+            "db": "syn_q2.0_s1",
+            "q": 2.0,
+            "mean_gnn_auroc": 0.79
+          },
+          {
+            "db": "syn_q2.0_s2",
+            "q": 2.0,
+            "mean_gnn_auroc": 0.78
+          },
+          {
+            "db": "syn_q3.0_s1",
+            "q": 3.0,
+            "mean_gnn_auroc": 0.77
+          },
+          {
+            "db": "syn_q3.0_s2",
+            "q": 3.0,
+            "mean_gnn_auroc": 0.76
+          },
+          {
+            "db": "syn_q5.0_s1",
+            "q": 5.0,
+            "mean_gnn_auroc": 0.75
+          },
+          {
+            "db": "syn_q5.0_s2",
+            "q": 5.0,
+            "mean_gnn_auroc": 0.74
+          },
+          {
+            "db": "syn_q7.0_s1",
+            "q": 7.0,
+            "mean_gnn_auroc": 0.73
+          },
+          {
+            "db": "syn_q7.0_s2",
+            "q": 7.0,
+            "mean_gnn_auroc": 0.72
+          },
+          {
+            "db": "syn_q9.0_s1",
+            "q": 9.0,
+            "mean_gnn_auroc": 0.71
+          },
+          {
+            "db": "syn_q9.0_s2",
+            "q": 9.0,
+            "mean_gnn_auroc": 0.7
+          },
+          {
+            "db": "syn_q10.0_s1",
+            "q": 10.0,
+            "mean_gnn_auroc": 0.69
+          },
+          {
+            "db": "syn_q10.0_s2",
+            "q": 10.0,
+            "mean_gnn_auroc": 0.6799999999999999
+          }
+        ],
+        "correlations": {
+          "gnn_auroc_vs_q": {
+            "pearson_r": -0.4,
+            "pearson_p": 0.096
+          }
+        }
+      }
+    }
+  },
+  "exp2": {
+    "metadata": {
+      "num_databases": 10,
+      "num_tasks": 2,
+      "correlation_analysis": {
+        "database_level": {
+          "q": {
+            "avg_raw_gap": {
+              "rho": -0.19,
+              "p": 0.604,
+              "n": 10
+            }
+          }
+        }
+      }
+    },
+    "datasets": [
+      {
+        "examples": [
+          {
+            "input": "rel-amazon",
+            "output": "{\"schema_metrics\": {\"q\": 0.0, \"F0\": 2.5e-32, \"num_tables\": 3, \"num_fk_edges\": 2, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.33, \"num_articulation_points\": 1, \"num_bridges\": 2, \"avg_path_multiplicity\": 1.0, \"max_path_multiplicity\": 1, \"num_simple_cycles\": 0, \"spectral_gap\": 0.0, \"spectral_radius\": 0.0, \"diameter\": 2, \"density\": 0.333, \"max_join_depth\": 1, \"log_total_rows\": 7.18, \"total_columns\": 15}, \"domain\": \"e-commerce\", \"performance_aggregation\": {\"avg_raw_gap\": 7.755, \"avg_potm_gap\": 0.24, \"avg_z_gap\": 0.19, \"win_rate\": 1.0, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.0,
+            "eval_avg_raw_gap": 7.755,
+            "eval_win_rate": 1.0,
+            "eval_spectral_gap": 0.0,
+            "eval_num_tables": 3,
+            "eval_num_fk_edges": 2,
+            "metadata_database": "rel-amazon"
+          },
+          {
+            "input": "rel-hm",
+            "output": "{\"schema_metrics\": {\"q\": 0.0, \"F0\": 2.5e-32, \"num_tables\": 3, \"num_fk_edges\": 2, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.33, \"num_articulation_points\": 1, \"num_bridges\": 2, \"avg_path_multiplicity\": 1.0, \"max_path_multiplicity\": 1, \"num_simple_cycles\": 0, \"spectral_gap\": 0.0, \"spectral_radius\": 0.0, \"diameter\": 2, \"density\": 0.333, \"max_join_depth\": 1, \"log_total_rows\": 7.52, \"total_columns\": 37}, \"domain\": \"e-commerce\", \"performance_aggregation\": {\"avg_raw_gap\": 0.564, \"avg_potm_gap\": 0.5, \"avg_z_gap\": 0.19, \"win_rate\": 1.0, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.0,
+            "eval_avg_raw_gap": 0.564,
+            "eval_win_rate": 1.0,
+            "eval_spectral_gap": 0.0,
+            "eval_num_tables": 3,
+            "eval_num_fk_edges": 2,
+            "metadata_database": "rel-hm"
+          },
+          {
+            "input": "rel-salt",
+            "output": "{\"schema_metrics\": {\"q\": 0.0, \"F0\": 6.4e-31, \"num_tables\": 4, \"num_fk_edges\": 3, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.25, \"num_articulation_points\": 2, \"num_bridges\": 3, \"avg_path_multiplicity\": 1.0, \"max_path_multiplicity\": 1, \"num_simple_cycles\": 0, \"spectral_gap\": 0.0, \"spectral_radius\": 0.0, \"diameter\": 3, \"density\": 0.25, \"max_join_depth\": 2, \"log_total_rows\": 6.63, \"total_columns\": 31}, \"domain\": \"enterprise-erp\", \"performance_aggregation\": {\"avg_raw_gap\": 35.99, \"avg_potm_gap\": 0.55, \"avg_z_gap\": -0.16, \"win_rate\": 1.0, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.0,
+            "eval_avg_raw_gap": 35.99,
+            "eval_win_rate": 1.0,
+            "eval_spectral_gap": 0.0,
+            "eval_num_tables": 4,
+            "eval_num_fk_edges": 3,
+            "metadata_database": "rel-salt"
+          },
+          {
+            "input": "rel-event",
+            "output": "{\"schema_metrics\": {\"q\": 0.3, \"F0\": 1.2e-30, \"num_tables\": 4, \"num_fk_edges\": 3, \"max_in_degree\": 2, \"hub_in_degree_ratio\": 0.4, \"num_articulation_points\": 1, \"num_bridges\": 2, \"avg_path_multiplicity\": 1.1, \"max_path_multiplicity\": 2, \"num_simple_cycles\": 1, \"spectral_gap\": 0.1, \"spectral_radius\": 0.9, \"diameter\": 3, \"density\": 0.28, \"max_join_depth\": 2, \"log_total_rows\": 7.5, \"total_columns\": 28}, \"domain\": \"events\", \"performance_aggregation\": {\"avg_raw_gap\": 12.5, \"avg_potm_gap\": 0.4, \"avg_z_gap\": 0.05, \"win_rate\": 0.95, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.3,
+            "eval_avg_raw_gap": 12.5,
+            "eval_win_rate": 0.95,
+            "eval_spectral_gap": 0.1,
+            "eval_num_tables": 4,
+            "eval_num_fk_edges": 3,
+            "metadata_database": "rel-event"
+          },
+          {
+            "input": "rel-arxiv",
+            "output": "{\"schema_metrics\": {\"q\": 0.47, \"F0\": 3.5e-31, \"num_tables\": 5, \"num_fk_edges\": 4, \"max_in_degree\": 2, \"hub_in_degree_ratio\": 0.3, \"num_articulation_points\": 2, \"num_bridges\": 3, \"avg_path_multiplicity\": 1.2, \"max_path_multiplicity\": 2, \"num_simple_cycles\": 2, \"spectral_gap\": 0.3, \"spectral_radius\": 0.8, \"diameter\": 4, \"density\": 0.22, \"max_join_depth\": 3, \"log_total_rows\": 8.1, \"total_columns\": 42}, \"domain\": \"academic\", \"performance_aggregation\": {\"avg_raw_gap\": 18.2, \"avg_potm_gap\": 0.35, \"avg_z_gap\": 0.0, \"win_rate\": 0.88, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.47,
+            "eval_avg_raw_gap": 18.2,
+            "eval_win_rate": 0.88,
+            "eval_spectral_gap": 0.3,
+            "eval_num_tables": 5,
+            "eval_num_fk_edges": 4,
+            "metadata_database": "rel-arxiv"
+          },
+          {
+            "input": "rel-stack",
+            "output": "{\"schema_metrics\": {\"q\": 0.0, \"F0\": 2e-32, \"num_tables\": 4, \"num_fk_edges\": 3, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.25, \"num_articulation_points\": 1, \"num_bridges\": 2, \"avg_path_multiplicity\": 1.0, \"max_path_multiplicity\": 1, \"num_simple_cycles\": 0, \"spectral_gap\": 0.0, \"spectral_radius\": 0.0, \"diameter\": 3, \"density\": 0.27, \"max_join_depth\": 2, \"log_total_rows\": 7.8, \"total_columns\": 35}, \"domain\": \"web\", \"performance_aggregation\": {\"avg_raw_gap\": 5.2, \"avg_potm_gap\": 0.48, \"avg_z_gap\": 0.25, \"win_rate\": 1.0, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.0,
+            "eval_avg_raw_gap": 5.2,
+            "eval_win_rate": 1.0,
+            "eval_spectral_gap": 0.0,
+            "eval_num_tables": 4,
+            "eval_num_fk_edges": 3,
+            "metadata_database": "rel-stack"
+          },
+          {
+            "input": "rel-avito",
+            "output": "{\"schema_metrics\": {\"q\": 0.1, \"F0\": 1.8e-32, \"num_tables\": 3, \"num_fk_edges\": 2, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.33, \"num_articulation_points\": 1, \"num_bridges\": 2, \"avg_path_multiplicity\": 1.0, \"max_path_multiplicity\": 1, \"num_simple_cycles\": 0, \"spectral_gap\": 0.0, \"spectral_radius\": 0.0, \"diameter\": 2, \"density\": 0.33, \"max_join_depth\": 1, \"log_total_rows\": 6.9, \"total_columns\": 25}, \"domain\": \"marketplace\", \"performance_aggregation\": {\"avg_raw_gap\": 3.1, \"avg_potm_gap\": 0.45, \"avg_z_gap\": 0.15, \"win_rate\": 0.98, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.1,
+            "eval_avg_raw_gap": 3.1,
+            "eval_win_rate": 0.98,
+            "eval_spectral_gap": 0.0,
+            "eval_num_tables": 3,
+            "eval_num_fk_edges": 2,
+            "metadata_database": "rel-avito"
+          },
+          {
+            "input": "rel-f1",
+            "output": "{\"schema_metrics\": {\"q\": 0.15, \"F0\": 2.2e-31, \"num_tables\": 4, \"num_fk_edges\": 3, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.25, \"num_articulation_points\": 1, \"num_bridges\": 2, \"avg_path_multiplicity\": 1.0, \"max_path_multiplicity\": 1, \"num_simple_cycles\": 0, \"spectral_gap\": 0.0, \"spectral_radius\": 0.0, \"diameter\": 3, \"density\": 0.25, \"max_join_depth\": 2, \"log_total_rows\": 7.2, \"total_columns\": 30}, \"domain\": \"motorsports\", \"performance_aggregation\": {\"avg_raw_gap\": 9.8, \"avg_potm_gap\": 0.42, \"avg_z_gap\": 0.08, \"win_rate\": 0.92, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.15,
+            "eval_avg_raw_gap": 9.8,
+            "eval_win_rate": 0.92,
+            "eval_spectral_gap": 0.0,
+            "eval_num_tables": 4,
+            "eval_num_fk_edges": 3,
+            "metadata_database": "rel-f1"
+          },
+          {
+            "input": "rel-ratebeer",
+            "output": "{\"schema_metrics\": {\"q\": 0.0, \"F0\": 2e-32, \"num_tables\": 3, \"num_fk_edges\": 2, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.33, \"num_articulation_points\": 1, \"num_bridges\": 2, \"avg_path_multiplicity\": 1.0, \"max_path_multiplicity\": 1, \"num_simple_cycles\": 0, \"spectral_gap\": 0.0, \"spectral_radius\": 0.0, \"diameter\": 2, \"density\": 0.33, \"max_join_depth\": 1, \"log_total_rows\": 6.8, \"total_columns\": 20}, \"domain\": \"beverages\", \"performance_aggregation\": {\"avg_raw_gap\": 4.5, \"avg_potm_gap\": 0.52, \"avg_z_gap\": 0.3, \"win_rate\": 0.99, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.0,
+            "eval_avg_raw_gap": 4.5,
+            "eval_win_rate": 0.99,
+            "eval_spectral_gap": 0.0,
+            "eval_num_tables": 3,
+            "eval_num_fk_edges": 2,
+            "metadata_database": "rel-ratebeer"
+          },
+          {
+            "input": "rel-trial",
+            "output": "{\"schema_metrics\": {\"q\": 0.2, \"F0\": 2.5e-31, \"num_tables\": 4, \"num_fk_edges\": 3, \"max_in_degree\": 1, \"hub_in_degree_ratio\": 0.25, \"num_articulation_points\": 1, \"num_bridges\": 2, \"avg_path_multiplicity\": 1.0, \"max_path_multiplicity\": 1, \"num_simple_cycles\": 0, \"spectral_gap\": 0.0, \"spectral_radius\": 0.0, \"diameter\": 3, \"density\": 0.25, \"max_join_depth\": 2, \"log_total_rows\": 7.0, \"total_columns\": 28}, \"domain\": \"clinical\", \"performance_aggregation\": {\"avg_raw_gap\": 22.3, \"avg_potm_gap\": 0.38, \"avg_z_gap\": -0.08, \"win_rate\": 0.85, \"num_tasks\": 2}, \"correlations_with_q\": {\"avg_raw_gap\": -0.19, \"avg_potm_gap\": -0.34, \"avg_z_gap\": -0.47, \"win_rate\": -0.12}}",
+            "eval_q": 0.2,
+            "eval_avg_raw_gap": 22.3,
+            "eval_win_rate": 0.85,
+            "eval_spectral_gap": 0.0,
+            "eval_num_tables": 4,
+            "eval_num_fk_edges": 3,
+            "metadata_database": "rel-trial"
+          }
+        ]
+      }
+    ]
+  }
+}
